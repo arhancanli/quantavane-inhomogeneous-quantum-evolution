@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Checks for the paper "One quantum evolution for inhomogeneous universes".
-
+"""Checks for the paper "One quantum evolution for inhomogeneous universes", version 2.0.
+Parts 1 to 6 belong to the results of version 1.0. Parts 7 and 8 belong to the results on many cells, which are new in version 2.0.
 Exact checks use fractions. Numerical tests use floating point numbers or random points and are tests, not proofs.
 Lines that begin with "control" are statements that are false; the program must reject them.
 The operator parts of the proofs are not checked here.
@@ -266,6 +266,206 @@ left = quad(np.real(np.conj(dd(dd(f)) - U * f) * Xf))
 part = [quad(0.5 * bb * dd(U) * abs(f) ** 2), -quad(dd(bb) * abs(dd(f)) ** 2), quad(0.25 * dd(dd(dd(bb))) * abs(f) ** 2)]
 report("6d integration by parts for A_2 (numerical)", abs(left - sum(part)) < 1e-5, f"error {abs(left-sum(part)):.1e}")
 report("control: without the last term it fails", abs(left - part[0] - part[1]) > 1e-3)
+
+
+# ------------------------------------------------------------------ 7. many cells, exact
+def gram(ws, form):
+    return [[form(v, w) for w in ws] for v in ws]
+
+
+def no_positive_direction(A):
+    """decides with fractions whether the symmetric matrix A has no positive eigenvalue (elimination for -A)"""
+    B, m = [[-Fr(x) for x in row] for row in A], len(A)
+    for k in range(m):
+        if B[k][k] < 0 or (B[k][k] == 0 and any(B[k][i] != 0 for i in range(k + 1, m))):
+            return False
+        if B[k][k] > 0:
+            for i in range(k + 1, m):
+                q = B[i][k] / B[k][k]
+                B[i] = [x - q * y for x, y in zip(B[i], B[k])]
+    return True
+
+
+def cells(v, w):
+    """kinetic form of N cells, sum over the cells of a*a' - y*y'; coordinates (a_1,y_1,a_2,y_2,...)"""
+    return sum(Fr((-1) ** i) * x * y for i, (x, y) in enumerate(zip(v, w)))
+
+
+def chain(N, s):
+    """covectors a_j + s*y_j + a_{j+1} - y_{j+1}, j=1..N-1"""
+    out = []
+    for j in range(N - 1):
+        w = [Fr(0)] * (2 * N)
+        w[2 * j: 2 * j + 4] = [Fr(1), Fr(s), Fr(1), Fr(-1)]
+        out.append(w)
+    return out
+
+
+def combine(r, ws):
+    return [sum(c * w[i] for c, w in zip(r, ws)) for i in range(len(ws[0]))]
+
+
+# All products of different covectors are >= 0. Then "no nonnegative sum is timelike" is the same as "no positive eigenvalue".
+verdict, signs = {}, True
+for N in range(2, 7):
+    G = gram(chain(N, 2), cells)
+    signs = signs and all(G[i][j] == (-3 if i == j else 3 if abs(i - j) == 1 else 0) for i in range(N - 1) for j in range(N - 1))
+    verdict[N] = no_positive_direction(G)
+report("7a chain: the products are -3, 3, 0 for N=2,...,6 (exact)", signs)
+report("7b chain: no sum is timelike exactly for N=2 and N=3 (exact)", verdict == {2: True, 3: True, 4: False, 5: False, 6: False})
+W3 = chain(3, 2)
+good = all(cells(combine((r, t), W3), combine((r, t), W3)) == -3 * (r - t) ** 2 for r, t in ((rf(), rf()) for _ in range(50)))
+report("7c chain, N=3: the square of r1*w1+r2*w2 is -3(r1-r2)^2, and w1+w2 has the products 0 and 0 (exact)", good and [cells(combine((1, 1), W3), w) for w in W3] == [0, 0])
+
+
+def condition(r, ws, form):
+    """hypotheses of the theorem on several extensions: l timelike, all products >= 0, and > 0 where r_i > 0"""
+    l = combine(r, ws)
+    pr = [form(l, w) for w in ws]
+    return form(l, l) > 0 and all(x >= 0 for x in pr) and all(x > 0 for x, c in zip(pr, r) if c > 0), pr, form(l, l)
+
+
+good = True
+for N in range(4, 7):
+    yes, pr, sq = condition([2, 3, 2] + [0] * (N - 4), chain(N, 2), cells)
+    good = good and yes and pr == [3, 3, 3, 6, 0][: N - 1] and sq == 21
+report("7d chain, N=4,5,6: l=2w1+3w2+2w3 has the products 3,3,3,6,0 and the square 21 (exact)", good)
+report("control: l=w1+w2+w3 is timelike but does not satisfy the condition", condition([1, 1, 1], chain(4, 2), cells)[2] > 0 and not condition([1, 1, 1], chain(4, 2), cells)[0])
+report("control: for N=3 the sums 2w1+3w2 and w1+w2 do not satisfy the condition", not condition([2, 3], W3, cells)[0] and not condition([1, 1], W3, cells)[0])
+report("7e with 3y_j instead of 2y_j no sum is timelike for N=2,...,6 (exact)", all(no_positive_direction(gram(chain(N, 3), cells)) for N in range(2, 7)))
+
+
+def flat(d, c):
+    return lambda v, w: Fr(1, 2) * (sum(v) * sum(w) * c - sum(x * y for x, y in zip(v, w)))
+
+
+grad = lambda d: [[Fr(int(i != j)) for j in range(d)] for i in range(d)]
+good = all(gram(grad(d), flat(d, Fr(1, d - 1))) == [[Fr(int(i != j), 2) for j in range(d)] for i in range(d)] for d in range(2, 9))
+report("7f gradient terms: products 0 and 1/2 in dimension 2,...,8 (exact)", good)
+report("control: with 1/d instead of 1/(d-1) the covectors are not lightlike", flat(3, Fr(1, 3))(grad(3)[0], grad(3)[0]) != 0)
+
+
+def links(d, N, ls):
+    """covectors w^(i)(x_j)+w^(i)(x_k) of links (i,j,k) between cells with their own metrics, and their products"""
+    ws = []
+    for i, j, k in ls:
+        w = [Fr(0)] * (N * d)
+        for c in (j, k):
+            for a in range(d):
+                w[c * d + a] = Fr(int(a != i))
+        ws.append(w)
+    f = flat(d, Fr(1, d - 1))
+    return gram(ws, lambda v, w: sum(f(v[c * d: c * d + d], w[c * d: c * d + d]) for c in range(N)))
+
+
+def equal_products(G):
+    """l = sum of all covectors: equal positive products, and exactly one positive direction on the span, no null vector"""
+    m, s = len(G), {sum(row) for row in G}
+    t = G[0][1]
+    return len(s) == 1 and min(s) > 0 and t > 0 and all(G[i][j] == (0 if i == j else t) for i in range(m) for j in range(m))
+
+
+good = equal_products(links(3, 2, [(0, 0, 1), (1, 0, 1)])) and equal_products(links(3, 2, [(0, 0, 1), (1, 0, 1), (2, 0, 1)]))
+good = good and equal_products(links(3, 3, [(0, 0, 1), (1, 1, 2)])) and equal_products(links(3, 4, [(0, 0, 1), (1, 0, 2), (2, 0, 3)]))
+report("7g links in different directions, own volumes: equal products (exact)", good)
+report("7h links in one direction, own volumes: all products are 0 (exact)", all(x == 0 for row in links(3, 4, [(0, 0, 1), (0, 1, 2), (0, 2, 3), (0, 3, 0)]) for x in row))
+report("control: a square of four links in two directions does not have equal products for each pair", not equal_products(links(2, 4, [(0, 0, 1), (1, 1, 2), (0, 2, 3), (1, 3, 0)])))
+
+# the simplex of the covectors and the condition on the number m of directions
+good = True
+for m in range(2, 10):
+    t2 = Fr(m - 1, 2 * m)
+    G = [[t2 if i == j else -Fr(1, 2 * m) for j in range(m)] for i in range(m)]
+    good = good and all(sum(row) == 0 for row in G) and t2 - G[0][1] == Fr(1, 2)
+    G2 = [[sum(G[i][k] * G[k][j] for k in range(m)) for j in range(m)] for i in range(m)]  # sum of u u^T is a multiple of 1
+    good = good and G2 == [[m * t2 / (m - 1) * x for x in row] for row in G]
+    good = good and (Fr(1, 2 * (m - 1)) > Fr(1, 16)) == (m <= 8)
+report("7i the vectors u_i, and the condition m<=8 (exact)", good)
+
+
+# ------------------------------------------------------------------ 8. operator identities, exact
+# Polynomials in one variable t as lists; p=-i d/dt. Every identity is written without i.
+def der(f, k=1):
+    for _ in range(k):
+        f = [i * c for i, c in enumerate(f)][1:] or [Fr(0)]
+    return f
+
+
+def mul(f, g):
+    out = [Fr(0)] * (len(f) + len(g) - 1)
+    for i, x in enumerate(f):
+        for j, y in enumerate(g):
+            out[i + j] += x * y
+    return out
+
+
+def lin(*terms):
+    m = max(len(f) for _, f in terms)
+    return [sum((Fr(c) * f[i] for c, f in terms if i < len(f)), Fr(0)) for i in range(m)]
+
+
+is_zero = lambda f: all(c == 0 for c in f)
+
+
+def identities(quarter):
+    """returns the truth of the three identities in the proof of the theorem on several extensions, for random polynomials"""
+    f, g = [rf(d=3) for _ in range(6)], [rf(d=2) for _ in range(4)]
+    L2, t2, gg = rf(1, 4, 2) ** 2, rf(1, 4, 3) ** 2, mul(g, g)
+    D = lambda u: lin((L2, u), (-t2, der(u, 2)))                                   # Lambda^2+theta^2 p^2
+    E = lambda u: lin((1, der(mul(g, u))), (1, mul(g, der(u))))                    # p g + g p = -i E
+    # (I) D(1/2{pg+gp, pR} - i/4 [g^2, pR])D with R=1/D
+    one = lin((-Fr(1, 2), D(E(der(f)))), (-Fr(1, 2), der(E(D(f)))), (-Fr(1, 4), D(mul(gg, der(f)))), (Fr(1, 4), der(mul(gg, D(f)))))
+    right = lin((-2 * L2, der(mul(g, der(f)))), (2 * t2, der(mul(g, der(f, 2)), 2)), (-L2 / 2, mul(der(g, 2), f)),
+                (t2 / 2, der(mul(der(g, 2), der(f)))), (quarter * L2, mul(der(gg), f)), (quarter * t2, der(mul(der(gg), der(f)))))
+    # (II) D{g, pR}D = L2 (g p+p g) + t2 p (g p+p g) p, both sides multiplied by i
+    two = lin((1, D(mul(g, der(f)))), (1, der(mul(g, D(f)))), (-L2, E(f)), (t2, der(E(der(f)))))
+    # (III) (p - i g/2)^2 = p^2 - i/2 (p g+g p) - g^2/4
+    q = lambda u: lin((1, der(u)), (Fr(1, 2), mul(g, u)))
+    three = lin((1, q(q(f))), (-1, der(f, 2)), (-Fr(1, 2), E(f)), (-Fr(1, 4), mul(gg, f)))
+    # (IV) p V p = (V p^2+p^2 V)/2 + V''/2
+    four = lin((-1, der(mul(g, der(f)))), (Fr(1, 2), mul(g, der(f, 2))), (Fr(1, 2), der(mul(g, f), 2)), (-Fr(1, 2), mul(der(g, 2), f)))
+    # (V) r p^2 r = p r^2 p - r r''
+    five = lin((-1, mul(g, der(mul(g, f), 2))), (1, der(mul(gg, der(f)))), (1, mul(mul(g, der(g, 2)), f)))
+    return is_zero(lin((1, one), (-1, right))), is_zero(two), is_zero(three), is_zero(four), is_zero(five)
+
+
+report("8a five operator identities at random polynomials (exact)", all(all(identities(Fr(1, 4))) for _ in range(20)))
+report("control: with 1/2 instead of 1/4 the first identity is false", not any(identities(Fr(1, 2))[0] for _ in range(20)))
+p0, La, al = rng.uniform(-20, 20, 4000), 2.0, rng.uniform(0, 1.9, 4000)
+imag = np.imag(np.arctan((p0 + 1j * al) / La))
+logs = 0.25 * np.log((p0 ** 2 + (La + al) ** 2) / (p0 ** 2 + (La - al) ** 2))
+report("8b imaginary part of the arc tangent and its lower bound (random points)", np.max(abs(imag - logs)) < 1e-12 and np.min(logs - La * al / (p0 ** 2 + (La + al) ** 2)) > -1e-12)
+report("control: the bound without the shift by alpha is false", np.min(logs - La * al / (p0 ** 2 + La ** 2 * 0.5)) < 0)
+
+
+def two_variables(half):
+    """approximate solutions in one variable z and one h: d/dt of l^(rho-j/2) G(xi,eta), l=e^{tau t/2}, for G=xi^a eta^b (exact)"""
+    for _ in range(40):
+        tau, a, b, j, m, n = rf(1, 3), random.randint(0, 5), random.randint(0, 5), random.randint(0, 3), random.randint(2, 8), random.randint(1, 5)
+        rho = (Fr(m - 1, 2) + n - half) / 2
+        left = tau / 2 * (rho - Fr(j, 2)) + tau / 4 * a + tau / 2 * b     # exact power of l, since xi ~ l^{1/2}, eta ~ l
+        iA_xi, iA_eta = a + Fr(m - 1, 2), b + Fr(n, 2)                    # i A = x d/dx + dimension/2 on homogeneous functions
+        if left != -Fr(j + 1, 4) * tau + tau / 4 * iA_xi + tau / 2 * iA_eta:
+            return False
+    return True
+
+
+report("8c the power rho in the approximate solutions (exact)", two_variables(1))
+report("control: with another power it fails", not two_variables(0))
+good = True
+for _ in range(100):  # the identities for Pi and J_k along the motion
+    tau, pt, l = rf(1, 3), rf(1, 5), rf(1, 5)
+    modes = [(rf(1, 5), rf(), rf(), rf()) for _ in range(3)]              # Omega, Omega', h, p
+    e = [p * p + O * O * h * h for O, dO, h, p in modes]
+    hp, dhp = sum(h * p for O, dO, h, p in modes), sum(2 * (O * O * h * h - p * p) for O, dO, h, p in modes)
+    dpt, dl = 2 * tau * sum(O * O * h * h for O, dO, h, p in modes), tau * l * pt
+    dPi = dpt / l - pt * dl / l ** 2
+    left = dPi - tau / 2 * (dhp / l - hp * dl / l ** 2)
+    good = good and left == tau ** 2 / 2 * (pt / l) * hp - tau / l * (pt ** 2 - sum(e))
+    for (O, dO, h, p), ek in zip(modes, e):
+        dJ = 2 * dO * h * h - ek * dO / O ** 2
+        good = good and dJ == dO / O ** 2 / 2 * 2 * (O * O * h * h - p * p) and abs(h * p) <= ek / O / 2
+report("8d the identities for Pi and J_k along the motion (exact)", good)
 
 print("RESULT ALL CHECKS PASSED" if ok else "RESULT SOME CHECKS DID NOT PASS")
 sys.exit(0 if ok else 1)

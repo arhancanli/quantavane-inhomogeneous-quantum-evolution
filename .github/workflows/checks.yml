@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# checks.py contains all checks of version 2.0 of the paper, exact and numerical, with controls (false statements).
 # run_and_check.sh requires exactly one RESULT line in the whole output of the program, the line "RESULT ALL CHECKS PASSED",
 # and stops if the program ends with an error or if the word FAILED occurs.
 jobs:
@@ -21,5 +22,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 -m pip install numpy==2.2.6
-      - name: Checks with controls
+      - name: Checks with controls (Gowdy models, three-sphere, torus, many cells)
         run: ./run_and_check.sh python3 checks.py
