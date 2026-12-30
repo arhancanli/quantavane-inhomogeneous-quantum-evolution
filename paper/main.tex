@@ -1,0 +1,567 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}\newcommand{\Cc}{C_c^\infty}\newcommand{\Th}{\Theta}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}\newcommand{\Op}{\operatorname{Op}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dv}{\operatorname{div}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hi}{\mathcal H}\newcommand{\Fo}{\mathcal F}\newcommand{\Do}{\mathcal D}\newcommand{\Qf}{\mathcal Q}
+\newcommand{\st}{\vartheta}\newcommand{\ps}{p_S}\newcommand{\px}{p_\xi}
+\emergencystretch=1.5em
+\title{\vspace{-14mm}One quantum evolution for inhomogeneous universes:\\ Gowdy models, gravitational waves, and where it fails}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 30 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We ask whether the quantum constraint of an inhomogeneous universe fixes its evolution, that is, whether the constraint operator has exactly one self-adjoint extension. The clock is a massless scalar field or the area of the symmetry orbits. (1) For Gowdy universes on the three-torus with both polarisations we solve all local constraints classically, in area gauge. With a cut-off ($N$ cells on a ring, or $N$ Fourier modes) the remaining operator has exactly one extension for every $N$. (2) For the polarised model with scalar fields, whose waves are linear, no cut-off is needed: with all modes, on a Fock space, the operator is essentially self-adjoint, and it is the strong resolvent limit of the truncated operators after unitary transformations, which absorb the zero-point energy and diverge with the cut-off. (3) On the three-sphere we keep finitely many gravitational waves to second order; there is one extension. (4) Uniqueness fails, with infinite deficiency indices, on the flat torus with waves along two axes, to second order, and in a reduced model with one wave and twist: such universes reach infinite volume at a finite value of the clock. For (1) and (2) we give a short proof for operators $-i\eta\,\partial_S-K(S)$, where $e^S$ is the area and the forms of all $K(S)$ have a common domain. For both polarisations without a cut-off nothing is proved; we describe the obstacle. We say nothing about the full theory, generic singularities or the absence of a singularity.
+\end{abstract}
+
+\section{Results, meaning and limits}
+\subsection{The question}
+In quantum cosmology with a free massless scalar field $\varphi$ the constraint has the form
+\begin{equation}\label{wdw}
+-\partial_\varphi^2\Psi=2\Th\Psi ,
+\end{equation}
+where $\Th$ is a differential operator in the remaining variables, of the type of a wave operator. The formula for $\Th$ on smooth functions of compact support is not yet a quantum theory: for a unitary evolution $e^{i\varphi\sqrt{2\Th}}$ on the subspace where $\Th$ is positive one needs a self-adjoint operator. If $\Th$ is \emph{essentially self-adjoint}, that is, if it has exactly one self-adjoint extension, the constraint contains the whole evolution. If not, something has to be added, for example a boundary condition at infinite volume, and different choices give different futures.
+
+In earlier papers the author treated this question for homogeneous universes \cite{C1,C3,C4}. Here space is inhomogeneous. Two things are different then. There is one constraint for each point of space, and infinitely many degrees of freedom need a choice of representation. We treat situations in which both can be controlled.
+
+\subsection{Gowdy universes}
+A Gowdy universe \cite{Go} on the three-torus has two commuting translation symmetries $\partial_x,\partial_y$ without twist. Its spatial metric is
+\begin{equation}\label{met}
+e^{2x_3}dz^2+e^{S}\bigl(e^{P}(dx+Q\,dy)^2+e^{-P}dy^2\bigr),\qquad z\in\R/2\pi\mathbb Z,
+\end{equation}
+with functions $x_3,S,P,Q$ of $z$ and time. $e^S$ is the area of the symmetry orbits, up to a constant. $(P,Q)$ is a point of the hyperbolic plane $\mathbb H^2$ with the metric $dP^2+e^{2P}dQ^2$, and we call a pair of functions $(P,Q)$ the two polarisations. The motion is nonlinear, and it develops spikes near the singularity \cite{RW}. We add $d\ge0$ massless scalar fields $\phi$. In Section \ref{sec:gau} we choose the gauge in which $S$ and the momentum density $\px$ of $\xi=2x_3+\frac12S$ do not depend on $z$. All constraints except two can then be solved explicitly. One of the two is the vanishing of the total momentum along the circle. The other one is $\ps\px-h(S)=0$, where $\ps$ and $\px$ are now the momenta of the two homogeneous variables $S$ and $\xi$ and
+\begin{equation}\label{h}
+h(S)=\tfrac12\int_0^{2\pi}\Bigl(p_P^2+e^{-2P}p_Q^2+|p_\phi|^2+e^{2S}\bigl(P'^2+e^{2P}Q'^2+|\phi'|^2\bigr)\Bigr)dz .
+\end{equation}
+
+\medskip\noindent\textbf{With a cut-off.} We replace the fields by finitely many variables in one of two ways.
+\begin{enumerate}\itemsep1pt
+\item[(R)] \emph{Ring of $N$ cells}: points $X_i=(P_i,Q_i)\in\mathbb H^2$, $\phi_i\in\R^d$, $i\in\mathbb Z/N$. $M$ is the space of these variables with the metric $\varepsilon\sum_i(dP_i^2+e^{2P_i}dQ_i^2+|d\phi_i|^2)$, $\varepsilon=2\pi/N$, and
+$W=\varepsilon^{-1}\sum_i\bigl(\cosh\operatorname{dist}(X_i,X_{i+1})-1+\frac12|\phi_i-\phi_{i+1}|^2\bigr)$.
+\item[(F)] \emph{Fourier modes}: $P,Q$ and the components of $\phi$ are real trigonometric polynomials of degree at most $n$ in $z$. $M$ is the space of these $(P,Q,\phi)$ with the metric $\int(dP^2+e^{2P}dQ^2+|d\phi|^2)dz$, and $W=\frac12\int(P'^2+e^{2P}Q'^2+|\phi'|^2)dz$.
+\end{enumerate}
+With the Laplace--Beltrami operator $\Delta_M$ the constraint operator is
+\begin{equation}\label{thN}
+\Th=\ps\px+\tfrac12\Delta_M-e^{2S}W\qquad\text{on }\Cc(\R^2_{S,\xi}\times M)\ \text{in}\ L^2(dS\,d\xi\,d\mathrm{vol}_M),\qquad p=-i\partial .
+\end{equation}
+
+\begin{theorem}\label{t1}
+For the models {\rm(R)} and {\rm(F)}, with any $N$ or $n$, $\Th$ is essentially self-adjoint. More generally this holds for every smooth function $W\ge0$ on every Riemannian manifold $M$ that carries functions $\rho_R\in\Cc(M)$, $R\ge1$, with $0\le\rho_R\le1$, $\sup_R\sup_M(|\nabla\rho_R|+|\Delta_M\rho_R|)<\infty$ and, for each compact set $K$, $\rho_R=1$ on $K$ for all large $R$.
+\end{theorem}
+
+In (F) the total momentum generates the translations of $z$; in (R) the shifts of the ring take their place. Both act on $M$ by isometries that preserve $W$, so they commute with $\Th$, and $\Th$ is essentially self-adjoint also on the subspace of invariant functions. If $d\ge1$, the mean of one scalar field splits off, $M=\R\times M'$, and $W$ does not depend on it. With its normalised mean as clock $\varphi$ the constraint is (\ref{wdw}) with the operator (\ref{thN}) for $M'$, and the theorem applies to $M'$. So for every cut-off there is exactly one evolution. The full nonlinear coupling of neighbouring points, both polarisations and matter are included.
+
+\medskip\noindent\textbf{Without a cut-off.} In the polarised model $Q=0$. The fields $P$ and $\phi$ are then linear, and we can keep all modes. Let $f_1,\dots,f_\nu$ be linear fields, and let $q_j$, $j\in J$, be their coefficients with respect to the functions $\pi^{-1/2}\cos kz$ and $\pi^{-1/2}\sin kz$, $k=k_j\ge1$; each $k$ occurs $2\nu$ times in $J$. We keep a manifold $M$ and a function $W$ as in Theorem \ref{t1}, with coordinates that will contain the means of the fields. The formal constraint operator is
+\begin{equation}\label{form}
+\ps\px+\tfrac12\Delta_M-e^{2S}W-\tfrac12\sum_{j\in J}\bigl(p_j^2+e^{2S}k_j^2q_j^2\bigr).
+\end{equation}
+Let $\Th_n$ be this operator with the finite sum over $J_n=\{j:k_j\le n\}$, on $\Cc(\R^2\times M\times\R^{J_n})$; it is essentially self-adjoint by Theorem \ref{t1}, applied to $M\times\R^{J_n}$. For the full sum let $\Fo$ be the Fock space with operators $a_j,a_j^*$, $j\in J$, let $\Fo_{\rm fin}$ be the finite linear combinations of the vectors $a_{j_1}^*\cdots a_{j_r}^*\Omega$, $r\ge0$, where $\Omega$ is the vacuum, and
+\begin{equation}\label{V}
+H_0=\sum_{j\in J}k_ja_j^*a_j,\qquad V=\sum_{j\in J}\frac1{2k_j}\bigl(a_j^2+a_j^{*2}+2a_j^*a_j\bigr),
+\end{equation}
+\begin{equation}\label{thinf}
+\Th_\infty=\ps\px+\tfrac12\Delta_M-e^{2S}W-e^{S}H_0-\tfrac18\,\px^2\,e^{-S}\,V\qquad\text{on }\ \Do=\Cc(\R^2\times M)\otimes\Fo_{\rm fin}.
+\end{equation}
+
+\begin{theorem}\label{t2}
+\begin{enumerate}\itemsep1pt
+\item[(a)] For every $n$ there is an explicit unitary operator $U_n$, given in {\rm(\ref{U})}, that carries the closure of $\Th_n$ to the closure of the operator {\rm(\ref{thinf})} with $J$ replaced by $J_n$. No constant is dropped: the zero-point energy is absorbed by $U_n$.
+\item[(b)] $\Th_\infty$ is essentially self-adjoint.
+\item[(c)] Let $\Th^{(n)}$ be the operator {\rm(\ref{thinf})} on $\Do$ with $V$ replaced by its partial sum over $J_n$; for the modes in $J_n$ it is the operator of (a), the others do not interact. $\Th^{(n)}$ is essentially self-adjoint and converges to $\Th_\infty$ in the strong resolvent sense.
+\item[(d)] The spectrum of $\Th_\infty$ is the whole line and purely absolutely continuous.
+\end{enumerate}
+\end{theorem}
+
+For $M=\R^\nu$, $W=0$, where $M$ contains the means of the fields, $\Th_\infty$ is the constraint of the complete polarised Gowdy model with $\nu-1$ scalar fields. There are infinitely many degrees of freedom, and all local constraints have been solved. If the mean of one scalar field is the clock, $M=\R^{\nu-1}$. By (c) and (d) the evolutions $e^{i\varphi\sqrt{2\Th}}$, with the projection onto the positive part, for $\Th=\Th^{(n)}$ converge strongly to that for $\Th_\infty$. On the vacuum of the modes with $k_j>n$ they are the evolutions of the truncated models, transformed by $U_n$. The operators $U_n$ themselves have no limit. The variables $S$, $\px$ and every single mode mean the same in $\Th_\infty$ as with a cut-off, but $\xi$ and $\ps$ are renormalised variables (Section \ref{sec:cha}). The total momentum commutes with $\Th_\infty$ (Section \ref{sec:mom}). Two further cases are contained. For $M=\mathbb H^2\times\R^{\nu}$ and $W=0$, $P$ and $Q$ are homogeneous but nonlinear, and all modes of $\nu$ scalar fields are present; this is again an exact family of solutions of Einstein's equations. If $M$ is the product of a space (R) or (F) with $d=0$ and of $\R^\nu$, only the two polarisations are cut off, and the $\nu$ scalar fields have all modes.
+
+\subsection{Gravitational waves on the three-sphere}
+Let space be a round three-sphere of radius $e^{a}$ with small transverse traceless waves of amplitudes $h_1,\dots,h_m$. To second order in the waves (Section \ref{sec:s3}), and with a homogeneous scalar field as clock, the constraint is governed by
+\begin{equation}\label{s3}
+\Th=p^2-|q|^2-e^{4a}\Bigl(\sum_{j=1}^mw_j^2h_j^2-\kappa\Bigr)\quad\text{on }\Cc(\R^{1+m}),\qquad p=-i\partial_a,\quad q=-i\partial_h,
+\end{equation}
+with $\kappa>0$ and $w_j^2=\kappa(k_j^2-1)$, $k_j\in\{3,4,\dots\}$.
+
+\begin{theorem}\label{t3}
+For all $m\ge0$, $\kappa>0$ and $w_j>0$ the operator {\rm(\ref{s3})} is essentially self-adjoint.
+\end{theorem}
+
+The potential in (\ref{s3}) has no definite sign. The curvature, $-\kappa e^{4a}$, and the energy of the waves grow at the same rate $e^{4a}$. For homogeneous closed universes uniqueness comes from the recollapse \cite{C3}. The theorem says that the waves do not destroy it. The six rotations of the sphere give six more constraints, quadratic in the waves. If complete multiplets of modes are kept, they commute with $\Th$, and $\Th$ is essentially self-adjoint on the invariant subspace.
+
+\subsection{Where uniqueness fails}
+Let $b$ be a symmetric bilinear form of signature $(1,r)$ on the dual of $\R^{1+r}$, with variables $x\in\R^{1+r}$, momenta $p$, and $h=(h_i)_{i\in I}$, $h_i\in\R^{n_i}$, $n_i\ge1$. A covector $w$ is \emph{timelike} if $b(w,w)>0$.
+
+\begin{theorem}\label{t4}
+Let $I\ne\emptyset$ and $J$ be finite sets, let $Q_i$ be positive definite quadratic forms on $\R^{n_i}$, $g_j>0$, let $w_i$, $v_j$ be covectors, and
+\[
+\Th=b(p,p)-|p_h|^2-U,\qquad U=\sum_{i\in I}e^{2w_i(x)}Q_i(h_i)+\sum_{j\in J}g_je^{v_j(x)}\qquad\text{on }\Cc(\R^{1+r}\times\R^{\sum n_i}).
+\]
+Suppose that there are positive numbers $c_i,d_j$ such that $l=\sum_ic_iw_i+\sum_jd_jv_j$ is timelike and that $b(w_i,l)$ and $b(v_j,l)$ are all equal. Then both deficiency indices of $\Th$ are infinite.
+\end{theorem}
+
+\begin{corollary}\label{c5}
+Both deficiency indices are infinite in the following two models.
+\begin{enumerate}\itemsep1pt
+\item[(a)] A flat three-torus with the diagonal metric $\sum e^{2x_i}dx_i^2$ and waves along the axes in a set $A\subset\{1,2,3\}$ with at least two elements, to second order in the waves: with $\sigma=x_1+x_2+x_3$ and at least one $h_{is}$ for each $i\in A$,
+\begin{equation}\label{t3op}
+\Th=\tfrac18(p_1+p_2+p_3)^2-\tfrac14(p_1^2+p_2^2+p_3^2)-\tfrac12|p_h|^2-\tfrac12\sum_{i\in A}e^{2(\sigma-x_i)}\sum_sk_{is}^2h_{is}^2 .
+\end{equation}
+The waves are waves of the scalar field, or gravitational waves with plus polarisation.
+\item[(b)] One wave and a twist constant $\varkappa\ne0$, with homogeneous $S$, $\xi$, $P$:
+\begin{equation}\label{tw}
+\Th=\ps\px-\tfrac12p_P^2-\tfrac12p_h^2-\tfrac12k^2e^{2S}h^2-\tfrac12\varkappa^2e^{\xi+P-\frac32S}.
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+If the waves in (a) run along one axis only, the variables $S=x_1+x_2$, $P=x_1-x_2$, $\xi=2x_3+\frac12S$ turn (\ref{t3op}) into (\ref{thN}) with finitely many modes, and there is exactly one extension. The difference is geometric: each covector $\sigma-x_i$ is lightlike for the kinetic form, and a sum of two of them is timelike. In (b) the wave alone leaves one extension (Theorem \ref{t1}), and so does the twist alone, because $\xi+P-\frac32S$ is spacelike \cite[Corollary 2]{C1}. Together they do not.
+
+\begin{table}[t]\centering\small
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{|l|l|l|}\hline
+Model & Kept & Extensions\\\hline
+Gowdy, $T^3$, both polarisations, matter & any finite cut-off, exact & one (Theorem \ref{t1})\\
+Gowdy, $T^3$, polarised, scalar fields & all modes, exact & one (Theorem \ref{t2})\\
+$S^3$, gravitational waves & finitely many, second order & one (Theorem \ref{t3})\\
+$T^3$, waves along two or three axes & finitely many, second order & infinitely many (Cor.\ \ref{c5})\\
+$T^2$ symmetry with twist, one wave & reduced model & infinitely many (Cor.\ \ref{c5})\\
+Gowdy, $T^3$, both polarisations & all modes & open (Section \ref{sec:open})\\\hline
+\end{tabular}
+\caption{Self-adjoint extensions of the constraint operator with a massless scalar field as clock and without cosmological constant. ``Exact'': no expansion in the strength of the waves; a cut-off is still an approximation.}\label{tab}
+\end{table}
+
+\subsection{The idea}
+In the Gowdy model $\xi$ occurs in the constraint only through its momentum. For a fixed value $\eta$ of $\px$ the constraint operator is $\eta\ps-K(S)$, which is of first order in $S$: a Schr\"odinger operator with the logarithm of the area as time. Uniqueness is then a property of the family $K(S)$. If the quadratic forms of all $K(S)$ have the same domain, the bounded operators $(1+K(S)/R)^{-1}$ are a perfect smoothing, and essential self-adjointness follows in a few lines (Proposition \ref{pr}). Spikes do no harm, since nothing has to be known about the classical motion. With all modes the forms have a common domain only after the rescaling of the fields that was found in the search for a unitary dynamics \cite{CCM}.
+
+In Theorem \ref{t3} the constraint is of second order in every variable. There we use, as in \cite{C3}, a function on the classical phase space that controls the momentum and decreases along the motion. In Theorem \ref{t4} we construct square integrable solutions near infinite volume. The waves act like radiation, and the volume becomes infinite at a finite value of the clock.
+
+\subsection{Limits}
+In Theorems \ref{t1} and \ref{t2} the constraint is solved at each point, but classically, before the quantisation, and in one gauge, one ordering and one set of variables. The polarised model is linear after this reduction: its waves are free fields whose Hamiltonian depends on the area, so Theorem \ref{t2} is about a quadratic Hamiltonian coupled to the homogeneous variables. Gowdy universes are also special near the singularity. In the vacuum case, for generic data, they have a simple asymptotic behaviour there except at finitely many points \cite{Ri}. The unending oscillations that are expected at a generic singularity, and that were found numerically in models with twist \cite{BIW}, are absent. Theorem \ref{t2} is about the representation in (\ref{thinf}); Section \ref{sec:rep} says what is known about this choice. Theorem \ref{t3} and Corollary \ref{c5} (a) concern truncations at second order. This order can give a wrong answer to exactly our question (Remark \ref{warn}), and near the singularity the truncation is not justified, because there the amplitudes grow like $|a|$. So Theorem \ref{t3} tests the turning point of a closed universe and not its beginning. The model in Corollary \ref{c5} (b) leaves out the inhomogeneous part of $\xi$ and is not a consistent expansion of general relativity. ``One extension'' does not mean that the singularity is absent.
+
+\subsection{Earlier work}
+Robert Gowdy found the models \cite{Go}, and Vincent Moncrief proved that the solutions exist for all values of the area \cite{Mo}; see Hans Ringstr\"om's review \cite{Ri}. Their quantum theory began with Beverly Berger \cite{Be} and Charles Misner \cite{Mi}. Misner, following a proposal of Moncrief, kept a single constraint, and he solved the quantum wave equation of a truncated model by separation of variables. Monica Pierri quantised the polarised model with all modes \cite{Pi}. Charles Torre showed that the time evolution is not unitary in the original field variable \cite{To}. Alejandro Corichi, Jer\'onimo Cortez and Guillermo Mena Marug\'an found the rescaled variable in which it is unitary \cite{CCM}, and with Jos\'e Velhinho they proved that the Fock representation with this property is unique under natural conditions \cite{CCMV}. The operators $H_0$ and $V$ in (\ref{V}) are theirs. ``Uniqueness'' in these papers is uniqueness of the representation. Here it is the absence of boundary conditions. Max Niedermaier and Mahdi Sedighi Jafari recently studied the correlation functions of the polarised model near the singularity \cite{NSJ}. Kristina Giesel, Andreas Leitherer and David Winnekens quantised a polarised model with dust as clock by loop methods \cite{GLW}.
+
+The same partial gauge fixing, with two global constraints left, was used by Mercedes Mart\'{\i}n-Benito, Luis Garay and Mena Marug\'an in a hybrid quantisation, in which the homogeneous variables are treated by the methods of loop quantum cosmology and the waves on a Fock space \cite{MGM,GMM}, and with matter in \cite{MMM}. They discuss a domain that is invariant under the constraint and on which it is essentially self-adjoint, and write that ``no satisfactory choice is actually at hand'' \cite[Section V.B]{GMM}. Theorem \ref{t2} does not answer this question, because the homogeneous variables are quantised differently there. It answers the part about essential self-adjointness for the usual Wheeler--DeWitt quantisation. The domain $\Do$ is not invariant under $\Th_\infty$, and the proof does not need an invariant domain.
+
+Waves on a three-sphere to second order go back to Jonathan Halliwell and Stephen Hawking \cite{HH}. Mikel Fern\'andez-M\'endez, Mena Marug\'an and Javier Olmedo treated the scalar modes with a uniqueness result for the Fock representation \cite{FMO}. For homogeneous models Tomasz Paw{\l}owski and Abhay Ashtekar showed that with a positive cosmological constant the scalar clock leaves several extensions \cite{PA}. Oscillations at every point were found numerically in models with twist by Berger, James Isenberg and Marsha Weaver \cite{BIW}. Karel Kucha\v{r} and Joseph Romano found combinations of the constraints that commute at different points \cite{KR}. Schr\"odinger equations with a constant form domain were solved by Jan Kisy\'nski \cite{Ki}; the use of an additional variable for the time is due to James Howland \cite{Hw}.
+
+On 30 December 2026 we searched INSPIRE (titles with Gowdy, titles on self-adjointness and cosmology, papers of the authors named here, papers since 2017 that cite \cite{CCM}, \cite{CCMV} or \cite{GMM}), the titles in the arXiv lists of December 2026 for gr-qc, hep-th and math-ph, and titles at zbMATH and GitHub. We read mostly titles and abstracts; of \cite{GMM} and \cite{NSJ} we read the relevant parts. The search was limited. We make no claim of priority.
+
+\section{The Gowdy model in area gauge}\label{sec:gau}
+\subsection{Constraints}
+We use the lapse $\mathcal N=n\sqrt g$ with a function $n(z)$ and a shift $\beta(z)$ along $z$. For the metric (\ref{met}) and suitably normalised scalar fields the Lagrangian is, up to a constant factor and total derivatives,
+\[
+\int\Bigl(\tfrac1n\bigl[-\dot S\dot\xi+\tfrac12(\dot P^2+e^{2P}\dot Q^2+|\dot\phi|^2)\bigr]+n\,gR-\tfrac n2e^{2S}|\phi'|^2\Bigr)dz,\qquad \xi=2x_3+\tfrac12S,
+\]
+for $\beta=0$, where $R$ is the scalar curvature of the spatial metric and
+\begin{equation}\label{curv}
+-gR=e^{2S}\bigl[2S''-2x_3'S'+\tfrac32S'^2+\tfrac12(P'^2+e^{2P}Q'^2)\bigr].
+\end{equation}
+So the Hamiltonian is $\int(n\mathcal C+\beta\mathcal M)dz$ with
+\begin{align*}
+\mathcal C&=-\ps\px+\tfrac12\bigl(p_P^2+e^{-2P}p_Q^2+|p_\phi|^2\bigr)-gR+\tfrac12e^{2S}|\phi'|^2,\\
+\mathcal M&=\ps S'+\px\xi'-2\px'+p_PP'+p_QQ'+p_\phi\cdot\phi'.
+\end{align*}
+The term $-2\px'$ appears because $\xi$ changes by $\beta\xi'+2\beta'$ under a shift.
+
+We impose the gauge conditions $S'=0$ and $\px'=0$. Along the motion $\dot S=-n\px$ if $S'=0$, and $\dot p_\xi=(\beta\px)'$, because $\xi$ enters $\mathcal C$ only through $-2x_3'S'e^{2S}$ and its variation is a multiple of $(ne^{2S}S')'=0$. So for $\px\neq0$ the conditions are preserved exactly if $n$ and $\beta$ are constant. In other words: they fix the freedom of $n$ and $\beta$ up to constants, and nothing more. The condition $\px\ne0$ says that the area changes with time. In the vacuum case the area can be used as a time coordinate for all universes of this type that are not flat \cite{Go,Mo}.
+
+In this gauge the constraints are solved as follows. $\mathcal C(z)=0$ gives the density $\ps(z)$ as an explicit function of the other variables, divided by the constant $\px$. $\mathcal M(z)=0$ gives
+\begin{equation}\label{xi}
+\xi'=-\bigl(p_PP'+p_QQ'+p_\phi\cdot\phi'\bigr)/\px ,
+\end{equation}
+which determines $\xi(z)$ up to its mean, provided that the integral of the right-hand side vanishes. The symplectic form becomes that of the pairs $(S,\int\ps dz)$, $(\int\xi dz,\px)$ and of the fields. We write $\ps$ and $\xi$ for the two integrals. What is left is
+\begin{equation}\label{two}
+\int\mathcal C\,dz=-\ps\px+h(S)=0,\qquad\int\bigl(p_PP'+p_QQ'+p_\phi\cdot\phi'\bigr)dz=0,
+\end{equation}
+with $h(S)$ from (\ref{h}). This is the same reduction as in \cite{MGM,GMM}, there for $Q=0$. We quantise $\Th=\ps\px-h(S)$; its value $p_\varphi^2/2$ belongs to the mean of a scalar field, if this is used as clock.
+
+\subsection{The two cut-offs}\label{sec:cut}
+For (F) one restricts the Lagrangian with $n=1$ to trigonometric polynomials. The kinetic term is then $\frac12$ times the metric of $M$, and one obtains $\frac12$ times the inverse metric in the Hamiltonian, that is, $-\frac12\Delta_M$. For (R) one replaces the integral by $\varepsilon\sum_i$ and $\frac12\operatorname{dist}^2$ by $\cosh\operatorname{dist}-1$, which is smooth and has the same symmetries: in our coordinates $\cosh\operatorname{dist}(X,\tilde X)=\cosh(P-\tilde P)+\frac12e^{P+\tilde P}(Q-\tilde Q)^2$. Neither choice is used in the proof beyond the assumptions of Theorem \ref{t1}.
+
+\begin{lemma}\label{cuts}
+The manifolds $M$ of {\rm(R)} and {\rm(F)} carry functions $\rho_R$ as in Theorem \ref{t1}.
+\end{lemma}
+\begin{proof}
+Let $\chi\in\Cc(\R)$, $0\le\chi\le1$, $\chi=1$ near $[-1,1]$. On $\mathbb H^2$ let $c$ be the hyperbolic cosine of the distance from a fixed point. Then $\Delta c=2c$ and $|\nabla c|^2=c^2-1$, so $\log c$ has gradient at most $1$ and $\Delta\log c=1+c^{-2}$. For (R) take $\rho_R=\chi(\sum_i\log c_i/R)\,\chi(\sum_i|\phi_i|^2/R^2)$.
+
+For (F) let $E$ be the space of trigonometric polynomials of degree at most $n$, with the norm of $L^2$ and an orthonormal basis $e_1,\dots,e_\mu$. The metric is $|dP|^2+g_P(dQ,dQ)+|d\phi|^2$, $g_P(q,q)=\int e^{2P}q^2dz$. With $D(P)=\det g_P$,
+\[
+\Delta_M=\Delta_P+\tfrac12\nabla_P\log D\cdot\nabla_P+\sum_{ij}(g_P^{-1})^{ij}\partial_{Q_i}\partial_{Q_j}+\Delta_\phi .
+\]
+Since $|\partial_{P_i}g_P(q,q)|\le2\sup|e_i|\,g_P(q,q)$, the vector $\nabla_P\log D$ is bounded. Take
+\[
+\rho_R=\chi(|P|^2/R^2)\,\chi(|Q|^2/R'^2)\,\chi(|\phi|^2/R^2) ,
+\]
+where $R'=R'(R)\ge R$ is so large that $|g_P^{-1}|\le R'$ on the support of the first factor.
+\end{proof}
+
+\section{Operators of first order in one variable}\label{sec:pr}
+Let $\Hi$ be a separable Hilbert space and $\Qf\subset\Hi$ a dense subspace that is a Hilbert space with a stronger norm. Let $k_S$, $S\in\R$, be symmetric forms on $\Qf$ such that
+\begin{equation}\label{hyp}
+\begin{gathered}
+S\mapsto k_S\ \text{is $C^1$ with values in the bounded forms on }\Qf ,\\
+k_S(u,u)+C\norm u^2\ge c\,\norm u_{\Qf}^2\qquad(u\in\Qf,\ S\in I)
+\end{gathered}
+\end{equation}
+for each bounded interval $I$, with constants $c>0$ and $C$ that depend on $I$. Then $k_S$ is closed and bounded below; let $K(S)$ be its self-adjoint operator. For real $\eta\ne0$ let
+\[
+A_\eta=\eta\,\ps-K(S),\qquad \ps=-i\partial_S,
+\]
+on the set $\Do_{\max}$ of all $w\in H^1(\R;\Hi)$ with compact support, $w(S)\in D(K(S))$ for almost every $S$, and $K(S)w(S)\in L^2(\R;\Hi)$.
+
+\begin{proposition}\label{pr}
+$A_\eta$ is essentially self-adjoint in $L^2(\R;\Hi)$.
+\end{proposition}
+\begin{proof}
+Let $\gamma$ be a smooth real function of $S$. The unitary operator $e^{i\gamma}$ preserves $\Do_{\max}$, and $e^{i\gamma}A_\eta e^{-i\gamma}=\eta\ps-(K(S)+\eta\gamma'(S))$. So we may add to $K(S)$ any smooth function of $S$, for example one that is larger than the constants $C+1$ in (\ref{hyp}), and we may assume that $k_S(u,u)\ge\norm u^2$ and that $k_S(u,u)\ge c(I)\norm u_\Qf^2$ for $S\in I$.
+
+Let $R\ge1$ and $G(S)=(1+K(S)/R)^{-1}$. As an operator from the dual $\Qf^*$ to $\Qf$ it is the inverse of $1+k_S/R$, so it is continuously differentiable with $G'=-R^{-1}Gk_S'G$; in particular this holds for the bounded operators $G(S)$ on $\Hi$. Moreover $K(S)G(S)=R(1-G(S))$ is bounded. Let $\theta\in\Cc(\R)$ be real.
+
+Suppose that $v\in L^2(\R;\Hi)$ and $z\in\mathbb C$ satisfy $\ip v{A_\eta w}=\bar z\ip vw$ for all $w\in\Do_{\max}$ (the inner product is linear in the second argument). \emph{We claim that $w:=\theta Gv\in\Do_{\max}$.} For $f\in\Cc(\R;\Hi)$ the function $\theta Gf$ is in $\Do_{\max}$, and
+\[
+\ip v{\theta G\,\eta\ps f}=\ip v{A_\eta(\theta Gf)}+i\eta\ip v{(\theta G)'f}+\ip v{\theta KGf}
+=\ip{\,z\theta Gv-i\eta(\theta G)'v+\theta KGv}{f}.
+\]
+The left side is $\ip w{\eta\ps f}$. So $w$ has a derivative in $L^2$, and
+\begin{equation}\label{dw}
+\eta\ps w=z\theta Gv-i\eta(\theta G)'v+\theta KGv .
+\end{equation}
+Since $Kw=\theta KGv\in L^2$, the claim is proved. By (\ref{dw}) $A_\eta w=z\theta Gv-i\eta(\theta G)'v$, and $\ip v{A_\eta w}=\bar z\ip vw$ becomes
+\begin{equation}\label{key}
+2\im z\,\ip v{\theta Gv}=\eta\,\ip v{(\theta G)'v}=\eta\,\ip v{\theta'Gv}-\eta\,R^{-1}\int\theta\,k_S'(Gv,Gv)\,dS .
+\end{equation}
+On $\supp\theta$ we have $|k'_S(u,u)|\le C_\theta k_S(u,u)$, so the last term is at most $C\int_{\supp\theta}\ip{v}{\frac{K/R}{(1+K/R)^2}v}dS$. The operators in this integral are bounded by $1$ and tend to $0$ strongly for $R\to\infty$, for each $S$. By dominated convergence $2\im z\int\theta\norm v^2dS=\eta\int\theta'\norm v^2dS$. For $\theta(S)=\chi(S/\rho)$, with $\chi=1$ near $0$ and $\rho\to\infty$, we obtain $\im z\,\norm v^2=0$. So both deficiency indices are $0$.
+\end{proof}
+
+\begin{corollary}\label{area}
+There is a unitary operator $Y$ on $L^2(\R;\Hi)$ that commutes with all functions of $S$, that is, a measurable family of unitary operators $Y(S)$ on $\Hi$, with $\bar A_\eta=Y\,\eta\ps\,Y^{-1}$. In particular the spectrum of $\bar A_\eta$ is $\R$ and purely absolutely continuous.
+\end{corollary}
+\begin{proof}
+$e^{i\lambda S}$ preserves $\Do_{\max}$, and $e^{-i\lambda S}A_\eta e^{i\lambda S}=A_\eta+\lambda\eta$. So the unitary groups generated by $S$ and by $\bar A_\eta/\eta$ satisfy Weyl's relations. By the theorem of Stone and von Neumann the pair is unitarily equivalent to $(S,\ps)$ on $L^2(\R;\Hi_1)$ with some $\Hi_1$. Since $S$ has multiplicity $\dim\Hi$, we may take $\Hi_1=\Hi$, and the unitary operator commutes with $S$.
+\end{proof}
+
+The operators $Y(S)Y(S')^{-1}$, defined for almost all $S,S'$, are the evolution in area time: $\bar A_\eta\Psi=0$ has the formal solutions $\Psi(S)=Y(S)\Psi_0$. So in the vacuum, without a scalar clock, the constraint also determines one evolution, with $S$ as time and for each value $\eta$ of $\px$.
+
+\section{Proof of Theorem \ref{t1}}\label{sec:t1}
+Let $\Hi=L^2(M)$, $k_S(u,u)=\frac12\norm{\nabla u}^2+e^{2S}\norm{W^{1/2}u}^2$, and let $\Qf$ be the completion of $\Cc(M)$ in the norm with $\norm u_\Qf^2=\norm{\nabla u}^2+\norm{W^{1/2}u}^2+\norm u^2$. Clearly (\ref{hyp}) holds. $K(S)$ acts as $h(S)=-\frac12\Delta_M+e^{2S}W$ in the sense of distributions.
+
+\smallskip\noindent\emph{Step 1. For $\eta\ne0$ the operator $\eta\ps-h(S)$ on $\Cc(\R\times M)$ is essentially self-adjoint.} By Proposition \ref{pr} we have to approximate $w\in\Do_{\max}$ in the graph norm by functions in $\Cc(\R\times M)$. First, $\rho_Rw\to w$: we have $\partial_S(\rho_Rw)=\rho_R\partial_Sw$ and
+\[
+h(S)(\rho_Rw)=\rho_Rh(S)w-\nabla\rho_R\cdot\nabla w-\tfrac12(\Delta_M\rho_R)w ,
+\]
+and $\int\norm{\nabla w}^2dS\le2\int\ip w{Kw}dS<\infty$, so the last two terms tend to $0$ in $L^2$ by dominated convergence. Now let $w$ have compact support in $\R\times M$. Then $w$, $\partial_Sw$ and $\Delta_Mw$ are in $L^2$, and by elliptic regularity $w\in L^2(\R;H^2)$ in every chart. Regularisation with a partition of unity gives functions in $\Cc(\R\times M)$ that converge to $w$ together with $\partial_Sw$ and the derivatives up to second order on $M$. On a fixed compact set the coefficients are bounded, so this is convergence in the graph norm.
+
+\smallskip\noindent\emph{Step 2. Fibres.} Let $v\in L^2(\R^2\times M)$ with $\ip v{\Th\psi}=\bar z\ip v\psi$ for all $\psi\in\Cc$, $\im z\neq0$, and let $v_\eta$ be the Fourier transform of $v$ in $\xi$. Test with $\psi=a(\xi)w(S,x)$, where $w$ runs through a countable subset of $\Cc(\R\times M)$ that is dense in the sense of $C^2$ convergence with supports in a fixed compact set. The Fourier transforms $\hat a$ are dense in $L^2((1+|\eta|)^2d\eta)$, so for almost every $\eta$ and all these $w$ we have $\ip{v_\eta}{(\eta\ps-h(S))w}=\bar z\ip{v_\eta}w$, and then for all $w\in\Cc(\R\times M)$. By Step 1 $v_\eta=0$ for almost every $\eta$. So $v=0$.
+
+\smallskip\noindent Lemma \ref{cuts} covers (R) and (F). The symmetry group of (R) or (F) is compact, acts on $\Cc$ and commutes with $\Th$, so the subspace of invariant functions reduces the closure, and invariant functions in $\Cc$ form a core there (average over the group). \qed
+
+\section{All modes: proof of Theorem \ref{t2}}\label{sec:t2}
+\subsection{The change of variables}\label{sec:cha}
+Let $m=|J_n|$ and $q=(q_j)_{j\in J_n}$. For a function $\psi(S,\eta,x,q)$, $x\in M$, in the representation in which $\px$ is multiplication by $\eta$, put
+\begin{equation}\label{U}
+(U_n\psi)(S,\eta,x,\chi)=e^{-mS/4}\,e^{-i\eta e^{-S}|\chi|^2/4}\,e^{i\gamma_n(S,\eta)}\;\psi(S,\eta,x,e^{-S/2}\chi),
+\end{equation}
+\begin{equation}\label{gam}
+\gamma_n(S,\eta)=-\frac{e^S}{2\eta}\sum_{j\in J_n}k_j+\frac{\eta\,e^{-S}}{8}\sum_{j\in J_n}\frac1{2k_j}.
+\end{equation}
+$U_n$ is unitary; the set $\eta=0$ has measure zero. This is the quantum form of $\chi=e^{S/2}q$, $\pi=e^{-S/2}p-\frac\eta2e^{-S/2}q$. We compute for one $\eta\ne0$ and first without $\gamma_n$. On $\psi=e^{mS/4}e^{i\eta|q|^2/4}\Phi(S,e^{S/2}q)$ the momentum $p_j$ acts as $e^{S/2}\pi_j+\frac\eta2e^{-S/2}\chi_j$ on $\Phi$, and $\ps$ acts as $\ps+\frac12D$, $D=\frac12\sum_j(\chi_j\pi_j+\pi_j\chi_j)$. Therefore
+\begin{align*}
+&\eta\bigl(\ps+\tfrac12D\bigr)-\tfrac12\sum_j\bigl(e^{S/2}\pi_j+\tfrac\eta2e^{-S/2}\chi_j\bigr)^2-\tfrac12e^S\sum_jk_j^2\chi_j^2\\
+&\qquad=\eta\ps-\tfrac12e^S\sum_j\bigl(\pi_j^2+k_j^2\chi_j^2\bigr)-\tfrac18\eta^2e^{-S}\sum_j\chi_j^2 ,
+\end{align*}
+because the square contains the mixed term $\frac12\eta D$. With $\chi_j=(2k_j)^{-1/2}(a_j+a_j^*)$ we have $\frac12(\pi_j^2+k_j^2\chi_j^2)=k_j(a_j^*a_j+\frac12)$ and $\chi_j^2=\frac1{2k_j}(a_j^2+a_j^{*2}+2a_j^*a_j+1)$. The constants add up to the function
+$E_n=\frac12e^S\sum k_j+\frac18\eta^2e^{-S}\sum\frac1{2k_j}$ of $S$ and $\eta$. The phase $e^{i\gamma_n}$ replaces $\eta\ps$ by $\eta\ps-\eta\,\partial_S\gamma_n=\eta\ps+E_n$ and removes it.
+
+For fixed $\eta\ne0$, $U_n$ maps $\Cc(\R\times M\times\R^{J_n})$ onto itself. By Section \ref{sec:t1} the operator (\ref{thinf}) for $J_n$ at fixed $\eta$ is therefore essentially self-adjoint on this space, and by the proof of (b) below also on $\Cc(\R\times M)\otimes\Fo_{\rm fin}$. Both spaces are contained in $\Do_{\max}$, on which the operator is symmetric, so the closures agree. The direct integral over $\eta$ of these closures is self-adjoint and extends both operators in (a), so it is the closure of both. This proves (a).
+
+The phase $e^{i\gamma_n}$ depends only on $S$ and $\px$. It replaces $\xi=i\partial_\eta$ by $\xi+\partial_\eta\gamma_n$ and $\ps$ by $\ps-\partial_S\gamma_n$, and nothing else. So for each $n$ the zero-point energy of the waves is not dropped; it is absorbed by a canonical transformation of the homogeneous variables, which has no limit for $n\to\infty$.
+
+\smallskip\noindent\emph{What the limit means.} The whole operator $U_n$ carries the variables $S$, $\px$, $q_j$, $p_j$ of the truncated model to
+\[
+S,\qquad\px,\qquad e^{-S/2}\chi_j,\qquad e^{S/2}\pi_j+\tfrac12\px e^{-S/2}\chi_j ,
+\]
+and $\xi$, $\ps$ to
+\[
+\xi+\partial_\eta\gamma_n-\tfrac14e^{-S}|\chi|^2,\qquad \ps-\partial_S\gamma_n+\tfrac12D .
+\]
+The first four contain no sum over the modes, so $S$, $\px$ and every single mode mean the same in $\Th_\infty$ as with a cut-off. For $\xi$ this is not so. Since $|\chi|^2$ is the partial sum of $V$ plus $\sum_j1/(2k_j)$, the image of $\xi$ is an operator that converges on $\Do$ to $\xi-\frac14e^{-S}V$, plus a function of $S$ and $\px$ that diverges. In this sense $\xi$ in $\Th_\infty$ is a renormalised variable. This concerns the metric as well, because $e^{2x_3}=e^{\xi-S/2}$. The momentum $\ps$ in $\Th_\infty$ belongs to the derivative with respect to $S$ at fixed $\chi$. At fixed $q$ the operator $\frac12D$ is added, and $\norm{D\Omega}^2=\frac12|J_n|$, so there is no limit on $\Do$, whatever function of $S$ and $\px$ one subtracts (see Section \ref{sec:rep}). A different finite part of $\gamma_n$, for example for a Casimir energy, gives a unitarily equivalent operator and changes only the meaning of $\xi$ and $\ps$.
+
+\subsection{Estimates for the interaction}
+Let $\mathsf N=\sum a_j^*a_j$. Since $k_j\ge1$, $\mathsf N\le H_0$. Let $B=\sum_jg_ja_j^2$, $g_j=1/(2k_j)$, and $\norm g^2=\sum_jg_j^2=\frac\nu2\sum_kk^{-2}<\infty$. By the Cauchy--Schwarz inequality
+\begin{equation}\label{Best}
+\norm{Bu}\le\norm g\Bigl(\sum_j\norm{a_j^2u}^2\Bigr)^{1/2}\le\norm g\,\norm{\mathsf Nu},\qquad \norm{B^*u}\le\norm g\,\norm{(\mathsf N+2)u} ,
+\end{equation}
+the second one because $[B,B^*]=\sum_jg_j^2(4a_j^*a_j+2)$. So $V$ is defined on $D(H_0)$. For the part $V_{\ge l}$ of $V$ with $k_j\ge l$ this gives
+\begin{equation}\label{Vl}
+\norm{V_{\ge l}u}\le\delta_l\,\norm{(H_{0}^{\ge l}+1)u},\qquad\delta_l\to0\quad(l\to\infty),
+\end{equation}
+where $H_0^{\ge l}$ is the part of $H_0$ with $k_j\ge l$. In the same way $|\ip u{Vu}|\le C\ip u{(\mathsf N+1)u}$, since $B$ lowers the particle number by $2$ and $|\ip u{Bu}|\le\norm g\sum_i i\,\norm{u_{i-2}}\norm{u_i}$ for $u=\sum u_i$, $\mathsf Nu_i=iu_i$.
+
+Lower bound: for $\lambda,\mu>0$ the operator $\lambda a^*a+\mu(a+a^*)^2$ of one oscillator has the lowest value $\frac12\sqrt{\lambda^2+4\lambda\mu}-\frac12\lambda\ge\mu-\mu^2/\lambda$. With $\lambda=k_j/2$, $\mu=\beta/(2k_j)$ and summation over $j$,
+\begin{equation}\label{low}
+\tfrac12H_0+\beta V\ \ge\ -\beta^2\sum_j\frac1{2k_j^3}\qquad(\beta\ge0).
+\end{equation}
+
+\subsection{Proof of (b), (c), (d)}
+Fix $\eta\ne0$. On $\Hi=L^2(M)\otimes\Fo$ let
+\[
+K(S)=h(S)+e^SH_0+\tfrac18\eta^2e^{-S}V,\qquad h(S)=-\tfrac12\Delta_M+e^{2S}W,
+\]
+as a form on $\Qf=\{u:\nabla u,\,W^{1/2}u,\,H_0^{1/2}u\in L^2\}$, where the first two conditions mean the form domain of Section \ref{sec:t1}. By (\ref{low}) with $\beta=\frac18\eta^2e^{-2S}$, $K(S)\ge h(S)+\frac12e^SH_0-C(S)$ with $C(S)$ bounded on bounded intervals. By the bound for $\ip u{Vu}$ the coefficients of the forms in $K(S)$ are smooth in $S$ with values in the bounded forms on $\Qf$. So (\ref{hyp}) holds, and $A_\eta$ is essentially self-adjoint on $\Do_{\max}$.
+
+\smallskip\noindent\emph{The domain of $K(S)$ is $D(h(S))\cap D(H_0)$, and}
+\begin{equation}\label{dom}
+\norm{h(S)u}+\norm{H_0u}\le C\bigl(\norm{K(S)u}+\norm u\bigr),\qquad C\text{ bounded on bounded intervals.}
+\end{equation}
+Write $\beta=\frac18\eta^2e^{-2S}$ and $V=V_{<l}+V_{\ge l}$, and let $T=h(S)+e^S(H_0+\beta V_{<l})$. $T$ is a sum of commuting self-adjoint operators that are bounded below: $h(S)$, $e^SH_0^{\ge l}$, and for each of the finitely many $j$ with $k_j<l$ the operator $e^S(k_ja_j^*a_j+\beta\chi_j^2-\beta/2k_j)$. The latter is, up to a constant, an oscillator with a shifted frequency and has the same domain as $a_j^*a_j$, with equivalent graph norms. For commuting nonnegative operators $\norm{Xu}\le\norm{(X+X')u}$. So $T$ is self-adjoint on $D(h(S))\cap D(H_0)$, (\ref{dom}) holds for $T$, and $\norm{e^SH_0^{\ge l}u}\le\norm{Tu}+C_l\norm u$. By (\ref{Vl}) $\norm{e^S\beta V_{\ge l}u}\le\beta\delta_l\norm{Tu}+C_l'\norm u$, and $\beta\delta_l<\frac12$ if $l$ is large, uniformly for $S$ in a bounded interval. By the Kato--Rellich theorem $T+e^S\beta V_{\ge l}$ is self-adjoint on the domain of $T$ with an equivalent graph norm. Its form agrees with that of $K(S)$, so it is $K(S)$.
+
+\smallskip\noindent\emph{$\Cc(\R\times M)\otimes\Fo_{\rm fin}$ is a core of $\bar A_\eta$.} Let $w\in\Do_{\max}$. By (\ref{dom}) $\partial_Sw$, $h(S)w$ and $H_0w$ are in $L^2$. Expand $w=\sum_\alpha w_\alpha(S,x)e_\alpha$ in the basis of $\Fo$ of vectors with a definite number of particles in every mode. $\partial_S$, $h(S)$ and $H_0$ act on each component separately. So the partial sums converge to $w$ together with $\partial_Sw$, $h(S)w$ and $H_0w$, and then also together with $Vw$ by (\ref{Best}). For one component Step 1 of Section \ref{sec:t1} gives the approximation by $\Cc(\R\times M)$.
+
+\smallskip\noindent Now Step 2 of Section \ref{sec:t1}, with the products of a countable set of functions with the vectors $e_\alpha$, and with the weight $(1+|\eta|)^4$ instead of $(1+|\eta|)^2$ because $\Th_\infty$ contains $\px^2$, proves (b). The same proof applies to $\Th^{(n)}$. For $\psi=\psi_1\otimes u\in\Do$ the difference $\Th^{(n)}\psi-\Th_\infty\psi$ is $\frac18(\px^2e^{-S}\psi_1)\otimes V_{\ge n+1}u$, and it tends to $0$ by (\ref{Vl}). Operators that are essentially self-adjoint on a common domain and converge there converge in the strong resolvent sense \cite[Theorem VIII.25]{RS1}. This is (c). Finally the spectral projection of $\Th_\infty$ for a set of measure zero vanishes in almost every fibre by Corollary \ref{area}, and every fibre has the spectrum $\R$. This is (d). Since $0$ is not an eigenvalue, the projections onto the positive part converge strongly as well \cite[Theorem VIII.24]{RS1}, and so do the functions $e^{i\varphi\sqrt{2\lambda}}$ of the positive parts. \qed
+
+\subsection{The total momentum}\label{sec:mom}
+The means of the fields do not enter the second constraint (\ref{two}). For each field and each $k$ the momentum is $k$ times the generator of rotations in the plane of the two coefficients of $\cos kz$ and $\sin kz$. The map (\ref{U}) commutes with these rotations. In terms of $a_{\pm}=(a_{\cos}\mp ia_{\sin})/\sqrt2$ the generator is $\pm k(a_+^*a_+-a_-^*a_-)$, without any constant. The translations $e^{i\alpha\Pi}$, where $\Pi$ is the total momentum (plus, if $M$ contains (F), the generator there; with (R) only the common shifts by multiples of $\varepsilon$ remain), preserve $\Do$ and commute with $\Th_\infty$. So $\Th_\infty$ is essentially self-adjoint also on the subspace of invariant states, which is infinite-dimensional. Both global constraints and all local ones are then taken into account.
+
+\subsection{The representation}\label{sec:rep}
+With finitely many modes the representation of the canonical commutation relations is unique, and (\ref{U}) is only a change of variables. With all modes this is no longer true. In the variables $(q,p)$ the ground states of $h(S)$ for two values of $S$ do not belong to one Fock space, and there is no unitary evolution \cite{To}. The operators $U_n$ have no limit, and only the transformed operators converge. For the field $\chi$ the evolution in area time is unitary \cite{CCM}, and among all Fock representations that are invariant under the translations of $z$ this property selects one up to unitary equivalence \cite{CCMV}. We do not use this result, but it says that the space in Theorem \ref{t2} is not an arbitrary choice. So uniqueness has two parts for infinitely many points: the representation, and the self-adjoint extension. Theorem \ref{t2} is about the second one.
+
+\section{Waves on the three-sphere: proof of Theorem \ref{t3}}\label{sec:s3}
+\subsection{The model}
+Let $g_{ij}=e^{2a}(e^{\epsilon})_{ij}$ on the unit three-sphere, where $\epsilon$ is transverse and traceless, so that $\sqrt g=e^{3a}$ exactly. With the lapse $n\sqrt g$, $n$ constant, the kinetic term is $\frac1n(-6\dot a^2+\frac14|\dot\epsilon|^2)$, and the mean of $-gR$ is $e^{4a}(-6+\frac14\overline{(|\nabla\epsilon|^2+2|\epsilon|^2)})$ to second order. On transverse traceless tensors $-\nabla^2=k^2-3$, $k=3,4,\dots$, so the gradient term is $\frac14(k^2-1)|\epsilon|^2$. With $\epsilon=\sqrt{24}\sum h_j\epsilon_j$ in normalised modes $\epsilon_j$ the constraint for the scalar clock becomes (\ref{s3}) up to a constant factor. The shift of $a$ changes $\kappa$, and it changes all $w_j^2$ by the same factor. As a check, for $k=3$ these are the anisotropies of the homogeneous model of type IX, whose potential begins with $-3+24|\beta|^2$, and $24/3=3^2-1$. Because the background is isotropic, the constraints of first order hold identically for such waves. Of the constraints of second order there remain the homogeneous one and the six that belong to the rotations of the sphere \cite{HH}. Scalar and vector modes and the inhomogeneous part of the clock are set to zero.
+
+\subsection{Symbols on phase space}
+Let $D=1+m$, $X=(a,h)$, $\mathsf P=(p,q)$. Let $G\ge1$ be a smooth function on $\R^D$ with $|\partial^jG|\le C_jG$ for all $j$, and $N(X,\mathsf P)=(G(X)+|\mathsf P|^2)^{1/2}$. We write $f\in S(N^s)$ if $|\partial_X^j\partial_{\mathsf P}^kf|\le C_{jk}N^{s-|k|}$. $\Op(f)$ is the Weyl quantisation whose kernel is multiplied by $\prod_i\st(X_i-X_i')$, with a fixed even $\st\in\Cc(\R)$, $\supp\st\subset[-\frac12,\frac12]$, $\st=1$ near $0$. So $\Op(1)=1$, and for $H=p^2-|q|^2-U(X)$ the operator $\Op(H)$ is the differential operator $\Th$. Statements about symbols are uniform: the bounds in the conclusion depend only on those in the assumption.
+
+\begin{lemma}\label{calc}
+(i) If $f$ is real, $\Op(f)$ is symmetric; for $f\in S(1)$ it is bounded. (ii) For $f\in S(N^s)$, $g\in S(N^t)$ the Weyl symbol of $\frac12(\Op(f)\Op(g)+\Op(g)\Op(f))$ is $fg$ modulo $S(N^{s+t-2})$, and that of $i[\Op(f),\Op(g)]$ is $\{f,g\}=\partial_{\mathsf P}f\cdot\partial_Xg-\partial_Xf\cdot\partial_{\mathsf P}g$ modulo $S(N^{s+t-3})$. (iii) If $f\in S(N)$, $f\ge0$ and $f=0$ for large $|\mathsf P|$, then $\Op(f)\ge-C$, and $C$ does not depend on the size of the support.
+\end{lemma}
+\begin{proof}
+See \cite[Section 3]{C3}, where this is written out for $D\le2$ and a similar weight. The general argument is short. All kernels have finite range, and $G(X)\le CG(X')$ for $|X-X'|\le20$. With a partition of unity $\sum_\nu\psi_\nu^2=1$ on unit balls around points $X_\nu$ one may replace $G$ by the constant $G(X_\nu)$. The symbols then belong to the classes of the metric $dX^2+d\mathsf P^2/(G(X_\nu)+|\mathsf P|^2)$, which is slowly varying and temperate uniformly in $\nu$, and (i), (ii) are standard \cite[Chapter XVIII]{Ho}. The factor $\st$ changes symbols by terms in $S(N^{s-k})$ for every $k$. For (iii), $\Op(f)-\sum_\nu\psi_\nu\Op(f)\psi_\nu$ is a sum of double commutators with functions of $X$, so its symbol is in $S(N^{-1})$ and it is bounded, and to each term one applies the sharp G{\aa}rding inequality \cite[Section 18.6]{Ho}.
+\end{proof}
+
+\begin{lemma}\label{crit}
+Let $U$ satisfy $|\partial^jU|\le C_jG$. Suppose that there are real functions $b_A$, $A\ge A_0$, with $N\le\Lambda_A$ on $\supp b_A$, $b_A\in S(1)$ uniformly in $A$, and
+\[
+\{H,b_A\}=c_AH+r_A+d_A,\qquad c_A\in S(N^{-1}),\quad0\le r_A\in S(N),\quad d_A\in S(1)\quad\text{uniformly in }A ,
+\]
+such that $c_A$, $r_A$, $d_A$ vanish where $N>\Lambda_A$ and that for each compact set $K$ in phase space $b_A=1$ and $c_A=r_A=d_A=0$ on $K$ if $A$ is large. Then $\Th=p^2-|q|^2-U$ on $\Cc(\R^D)$ is essentially self-adjoint.
+\end{lemma}
+\begin{proof}
+$\Th$ commutes with complex conjugation, so it suffices to show that $v\in L^2$, $\Th v=zv$, $\im z<0$ implies $v=0$. Let $B=\Op(b_A)$, $\chi_R=\chi(X/R)$. The kernel of $T=\chi_RB\chi_R$ is smooth with compact support, so $Tv\in\Cc$ and $2\im z\ip v{Tv}=\ip v{i[\Th,T]v}$. In $[\Th,T]$ the terms with $[\Th,\chi_R]$ are bounded operators of norm $O(C_A/R)$, because $b_A$ has bounded support in $\mathsf P$. By Lemma \ref{calc}
+\[
+i[\Th,B]=\tfrac12\bigl(\Op(c_A)\Th+\Th\Op(c_A)\bigr)+\Op(r_A)+\Op(d_A)+E_A ,
+\]
+where $E_A$ has a symbol in $S(N^{-1})$, uniformly. Move $\Th$ to $\chi_Rv$ and use $\Th\chi_Rv=z\chi_Rv+[\Th,\chi_R]v$; the last term again contributes $O(C_A/R)$. For $R\to\infty$ at fixed $A$ we obtain
+\begin{equation}\label{lim}
+2\im z\ip v{Bv}\ \ge\ \ip v{\Op(r_A)v}-|z|\,\norm v\,\norm{\Op(c_A)v}-\norm v\bigl(\norm{\Op(d_A)v}+\norm{E_Av}\bigr).
+\end{equation}
+Now let $A\to\infty$. If symbols are bounded in $S(1)$ and tend to $0$ uniformly on compact sets, the operators tend to $0$ strongly: apply them to functions in $\Cc$ and integrate by parts. This applies to $c_A$ and $d_A$. It applies to $E_A$ too: its symbol comes from $c_A$ and from $i[\Th,\Op(b_A-1)]$, since $\Op(1)=1$, and at a point far inside a set where $c_A$ and $b_A-1$ vanish the exact symbols are as small as one likes, because kernels have finite range in $X$ and symbols of products decrease rapidly with the distance in $\mathsf P$. For the same reason $\norm{\Op(r_A)\Op(k)}\to0$ for each $k\in\Cc(\R^{2D})$. With $u=(1-\Op(k))v$ and Lemma \ref{calc} (iii)
+\[
+\ip v{\Op(r_A)v}\ge\ip u{\Op(r_A)u}-C_k\norm{\Op(r_A)\Op(k)}\,\norm v^2\ge-C\norm{(1-\Op(k))v}^2-o(1),
+\]
+with $C$ independent of $k$ and $A$. Finally $Bv\to v$. So $2\im z\norm v^2\ge-C\norm{(1-\Op(k))v}^2$ for every $k$, and with $k\to1$ we get $\im z\norm v^2\ge0$, that is, $v=0$.
+\end{proof}
+
+\subsection{A function that decreases along the motion}
+Let $H=p^2-|q|^2-e^{4a}(\rho^2-\kappa)$, $\rho^2=\sum w_j^2h_j^2$, and $G=1+e^{4a}(1+\rho^2)$, which has the properties required above. We write $f'=\{H,f\}$ for the derivative along the motion: $a'=2p$, $h'=-2q$, $p'=4e^{4a}(\rho^2-\kappa)$, $q_j'=2e^{4a}w_j^2h_j$. Put $\ell=e^{2a}$ and
+\[
+\Pi=p/\ell,\qquad \mathcal K=q/\ell,\qquad E=H/\ell^2,\qquad r=(\Pi^2+\kappa)^{1/2},\qquad\text{so that}\quad |\mathcal K|^2+\rho^2=r^2-E .
+\]
+A dot denotes $\ell^{-1}$ times the derivative along the motion. Then $\dot a=2\Pi$, $\dot h=-2\mathcal K$, $\dot\Pi=-4(|\mathcal K|^2+E)$, and for $\phi=h\cdot\mathcal K/r$ and $\Gamma(\Pi)=\Pi r+\kappa\log(\Pi+r)$, $\Gamma'=2r$,
+\begin{equation}\label{phid}
+\dot\phi=2r-\frac{4|\mathcal K|^2+4\Pi\,h\cdot\mathcal K}r+\frac{4\Pi(h\cdot\mathcal K)|\mathcal K|^2}{r^3}+E\Bigl(-\frac2r+\frac{4\Pi\,h\cdot\mathcal K}{r^3}\Bigr),\qquad \dot\Gamma=-8r(|\mathcal K|^2+E).
+\end{equation}
+The momentum term $\dot\Gamma$ vanishes where $\mathcal K=0$, that is, where the waves are at rest; there $\dot\phi=2r$ is positive. So we take $\Psi=\Gamma-\mu\phi$ with a small $\mu>0$, and $\dot\Psi=A_0+E\,\omega_0$ with
+\[
+A_0=-8r|\mathcal K|^2-\mu\Bigl(2r-\frac{4|\mathcal K|^2+4\Pi h\cdot\mathcal K}r+\frac{4\Pi(h\cdot\mathcal K)|\mathcal K|^2}{r^3}\Bigr),\qquad \omega_0=-8r+\mu\Bigl(\frac2r-\frac{4\Pi h\cdot\mathcal K}{r^3}\Bigr).
+\]
+
+\noindent\emph{Step 1: the region.} Let $Z=\{|H|\le\delta N^2,\ N\ge C_1\}$. We have $N^2\ell^{-2}=\ell^{-2}+1+\rho^2+\Pi^2+|\mathcal K|^2$, and $\ell^{-2}\le C_1^{-2}N^2\ell^{-2}$ on $Z$. If $\delta$ is small and $C_1$ large, it follows that on $Z$
+\begin{equation}\label{Z}
+|\mathcal K|^2+\rho^2\le2r^2,\qquad |h|\le Cr,\qquad C^{-1}\ell r\le N\le C\,\ell r .
+\end{equation}
+
+\noindent\emph{Step 2: $A_0\le-c_1r$ on $Z$ for some $c_1>0$.} We use $|\Pi|\le r$, $|h|\le Cr$ and $r\ge\kappa^{1/2}$. If $|\mathcal K|\le k_0$ with a small $k_0$, the terms in the bracket after $2r$ are together at most $r$ in size, so $A_0\le-\mu r$. If $|\mathcal K|\ge k_0$, the bracket is at most $C_3r|\mathcal K|^2$ in size, so for $\mu\le4/C_3$ we have $A_0\le-4r|\mathcal K|^2\le-4k_0^2r$. We fix such $k_0$ and $\mu$.
+
+\noindent\emph{Step 3: expansion and contraction.} Let $C_0=5/c_1$ and
+\[
+f_+=2a+C_2+C_0\Psi,\qquad f_-=\tfrac12\log\bigl(1+p^2+\kappa e^{4a}\bigr).
+\]
+On $Z$
+\begin{equation}\label{fp}
+f_+'=\ell(4\Pi+C_0A_0)+\frac{C_0\omega_0}{\ell}H\le-\ell r+\frac{C_0\omega_0}{\ell}H,\qquad f_-'=\frac{4p\,e^{4a}\rho^2}{1+p^2+\kappa e^{4a}}\le0\ \text{ for }p\le0 .
+\end{equation}
+Let $\zeta(\Pi)$ be smooth and nondecreasing, $\zeta=0$ for $\Pi\le-1$, $\zeta=1$ for $\Pi\ge0$, and $f=(1-\zeta)f_-+\zeta f_+$. For $-1\le\Pi\le0$ in $Z$ the number $r$ is bounded, $f_-=2a+\log r+O(1)$ and $\Psi$ is bounded. So $f_+-f_-$ is bounded there, and it is at least $1$ if $C_2$ is large (here $\ell r\ge1$ is used, see (\ref{Z})). The term $\zeta'\Pi'(f_+-f_-)$ is equal to $-4\ell(|\mathcal K|^2+E)\zeta'\,(f_+-f_-)$. Together
+\begin{equation}\label{fpr}
+f'=\omega H-\mathcal R,\qquad\mathcal R\ge0,\qquad \omega=\frac1\ell\Bigl(\zeta C_0\omega_0-4\zeta'(f_+-f_-)\Bigr)
+\end{equation}
+on $Z$, with $\omega=0$ for $\Pi\le-1$ and $|\omega|\le Cr/\ell$.
+
+\noindent\emph{Step 4: $f$ controls the momentum.} If $C_2$ is large, then on $Z$
+\begin{equation}\label{size}
+f\ge0,\qquad\log N\le C(1+f),\qquad r^2\le C(1+f)\ \text{ for }\Pi\ge-1 .
+\end{equation}
+For $\Pi\le0$ this follows from $f\ge f_-\ge\log(\ell r)$ and (\ref{Z}). For $\Pi\ge0$ we have $\Gamma\ge r^2-C$ and $|\phi|\le Cr$, so $\Psi\ge\frac12r^2-C$. By (\ref{Z}) $\ell r\ge C^{-1}C_1\ge1$, so $2a\ge-\log r$. Hence $f=2a+C_2+C_0\Psi\ge c(|a|+r^2)-C+C_2$ with $C$ independent of $C_2$.
+
+\noindent\emph{Step 5: derivatives.} On $Z$ the derivatives of $f$ of order at least one satisfy
+\begin{equation}\label{der}
+|\partial_X^j\partial_{\mathsf P}^kf|\le C(1+f)N^{-|k|}.
+\end{equation}
+The function $f_-$ is the logarithm of a weight that is comparable with $N$ on $Z$, and it is $f$ for $\Pi\le-1$. For $\Pi\ge-1$, $f_+-2a$ is a function of $(\Pi,\mathcal K,h)$ for which each application of $r\partial_\Pi$, $r\partial_{\mathcal K}$ or $\partial_h$ gives at most $Cr^2$ on $Z$. At fixed $(p,q)$ one has $\partial_p=\ell^{-1}\partial_\Pi$, $\partial_q=\ell^{-1}\partial_{\mathcal K}$ and $\partial_a=\partial_a|_{\Pi,\mathcal K}-2\Pi\partial_\Pi-2\mathcal K\cdot\partial_{\mathcal K}$, and $N$ is comparable with $\ell r$. The derivatives of $\zeta(\Pi)$ live where $r$ is bounded. With $r^2\le C(1+f)$ this is (\ref{der}).
+
+\noindent\emph{Step 6: the functions $b_A$.} Let $\chi\in C^\infty(\R)$, $\chi=1$ on $(-\infty,1]$, $\chi=0$ on $[2,\infty)$, $\chi'\le0$. Let $\st_1\in C^\infty(\R)$ be $0$ on $(-\infty,1]$ and $1$ on $[2,\infty)$, and let $\psi$ be a cut-off function of $H/N^2$ that is $1$ for $|H|\le\frac12\delta N^2$ and $0$ for $|H|\ge\delta N^2$. Put
+\[
+b_A=1-\st_1(N/C_1)\bigl[1-\psi\,\chi(f/A)-(1-\psi)\chi(\log N/A)\bigr].
+\]
+By (\ref{size}) $N$ is bounded on $\supp b_A$, and also where $\chi(f/A)$ (on $Z$) or $\chi(\log N/A)$ is not zero, so all parts of $\{H,b_A\}$ below vanish for large $N$. By (\ref{der}) $b_A\in S(1)$ uniformly, because $1+f\le3A$ on the support of $\chi'(f/A)$. On a compact set $b_A=1$ for large $A$. For $N\ge2C_1$
+\[
+\{H,b_A\}=\psi A^{-1}\chi'(f/A)(\omega H-\mathcal R)+(1-\psi)\{H,\chi(\log N/A)\}+\{H,\psi\}\bigl(\chi(f/A)-\chi(\log N/A)\bigr).
+\]
+The part $-\psi A^{-1}\chi'(f/A)\mathcal R$ is nonnegative and belongs to $r_A$. It is in $S(N)$, because $\mathcal R\le C\ell r(1+r^2)$ and $r^2\le CA$ where $\chi'(f/A)\ne0$ and $\Pi\ge-1$, and $\mathcal R\le CN$ for $\Pi\le-1$. The part with $\omega H$ belongs to $c_AH$: $|\omega|/A\le Cr/(\ell A)\le Cr^2/(NA)\le C/N$. In the second term $|H|\ge\frac12\delta N^2$, and $\{H,\chi(\log N/A)\}\in S(N)$; so it is a function in $S(N^{-1})$ times $H$. In the third term $\{H,\psi(H/N^2)\}=\psi'\,H\,\{H,N^{-2}\}$, again a function in $S(N^{-1})$ times $H$. The derivatives of these functions are estimated with (\ref{der}) in the same way. Finally split $\{H,b_A\}$ with the function $\st_1(N/2C_1)$. The part with $1-\st_1(N/2C_1)$ is supported in $N\le4C_1$, where all symbol classes agree, and is $d_A\in S(1)$. All parts vanish on a given compact set for large $A$, because $b_A=1$ near it. Lemma \ref{crit} proves Theorem \ref{t3}. (For $m=0$ omit $\phi$: the term $-8r|\mathcal K|^2$ is then absent, and $\Th=p^2+\kappa e^{4a}$ is bounded below, for which the statement is classical.) \qed
+
+\section{Where uniqueness fails}\label{sec:fail}
+\subsection{Proof of Theorem \ref{t4}}
+\emph{Coordinates.} Choose linear coordinates $(t,y)\in\R\times\R^r$ of $x$ with $b(p,p)=p_t^2-|p_y|^2$ and $l=|l|t$, $|l|=b(l,l)^{1/2}$. Let $\nu$ be the common value of $b(w_i,l)$ and $b(v_j,l)$, and $\mu=\nu/|l|$. Then $w_i=\mu t+k_i\cdot y$ and $v_j=\mu t+m_j\cdot y$, and $l=\sum c_iw_i+\sum d_jv_j$ means
+\begin{equation}\label{bal}
+\sum_ic_ik_i+\sum_jd_jm_j=0,\qquad\mu\Bigl(\sum_ic_i+\sum_jd_j\Bigr)=|l|,\quad\text{so }\mu>0 .
+\end{equation}
+Write $U=U_w+U_p$ for the two sums in $U$. Then $\partial_tU=2\mu U_w+\mu U_p$ and $h\cdot\nabla_hU=2U_w$. The equation $\Th f=0$ is $f_{tt}=\Delta f-Uf$ with the Laplacian $\Delta$ in $(y,h)$. Let $f$ solve it for $t\ge t_0$ with data $(f,f_t)\in\Cc(\R^{r+n})^2$ at $t_0$, $n=\sum n_i$. $f$ is smooth and has compact support in $(y,h)$ for each $t$. All integrals are over $\R^{r+n}$ at fixed $t$; put
+\[
+T=\int|f_t|^2,\quad D=\int|\nabla f|^2,\quad V_w=\int U_w|f|^2,\quad V_p=\int U_p|f|^2,\quad W=\tfrac12(T+D+V_w+V_p).
+\]
+We show that for a suitable $t_0$, that does not depend on the data,
+\begin{equation}\label{int}
+\int_{t_0}^\infty\norm{f(t)}^2dt<\infty .
+\end{equation}
+
+\noindent\emph{(i) Two identities.} $W'=\mu V_w+\frac12\mu V_p$, and for $A_1=\re\int\bar ff_t$ we have $A_1'=T-D-V_w-V_p$. So
+\begin{equation}\label{i1}
+\bigl(W+\tfrac\mu2A_1\bigr)'-\mu\bigl(W+\tfrac\mu2A_1\bigr)=-\mu D-\tfrac\mu2V_p-\tfrac{\mu^2}2A_1 .
+\end{equation}
+
+\noindent\emph{(ii) Oscillators.} For fixed $y$ and $t$ the operator $-\Delta_h+U$ is at least $e^{\mu t}L(y)$,
+\[
+L(y)=\sum_i\tr(Q_i^{1/2})\,e^{k_i\cdot y}+\sum_jg_je^{m_j\cdot y} .
+\]
+By (\ref{bal}) and the inequality between the arithmetic and the geometric mean $L\ge c_0>0$. Hence
+\begin{equation}\label{osc}
+\norm f^2\le Ce^{-\mu t}W,\qquad|A_1|\le\norm f\,\norm{f_t}\le Ce^{-\mu t/2}W .
+\end{equation}
+
+\noindent\emph{(iii) Small $h$.} Let $\chi$ be a smooth cut-off function, $1$ on $[0,1]$ and $0$ on $[2,\infty)$, $\zeta=\chi(|h|/\varepsilon)^2$, $\mathsf b=\zeta h$, and
+\[
+A_2=\re\int\bar f_t\bigl(\mathsf b\cdot\nabla_hf+\tfrac12(\dv\mathsf b)f\bigr),\qquad A_3=\re\int\zeta\bar ff_t .
+\]
+The operator $\mathsf b\cdot\nabla_h+\frac12\dv\mathsf b$ is antisymmetric. Integration by parts gives
+\begin{align*}
+A_2'&=\int\zeta U_w|f|^2-\re\int\sum_{ij}(\partial_i\mathsf b_j)\,\partial_i\bar f\,\partial_jf+\tfrac14\int(\Delta\dv\mathsf b)|f|^2\ \ge\ \int\zeta U_w|f|^2-C_1D-C_\varepsilon\norm f^2,\\
+A_3'&=\int\zeta\bigl(|f_t|^2-|\nabla f|^2-U|f|^2\bigr)+\tfrac12\int(\Delta\zeta)|f|^2 ,
+\end{align*}
+where $C_1$ does not depend on $\varepsilon$, since $\mathsf b(h)=\varepsilon\,\mathsf b_1(h/\varepsilon)$. Moreover $|A_2|\le\varepsilon(\int\zeta|f_t|^2+D)+C\norm f\norm{f_t}$, because $|h|\le2\varepsilon$ on $\supp\zeta$. Let
+\[
+F=W+\tfrac\mu2A_1-m_2A_2-\tfrac{m_2}2A_3
+\]
+with a small $m_2>0$, and $\varepsilon\le1/(4\mu)$. In $F'-\mu F$ the quantity $\int\zeta|f_t|^2$ has the coefficient $-\frac12m_2+\mu m_2\varepsilon\le-\frac14m_2$ at most, $D$ has at most $-\mu+m_2(C_1+\frac12+\mu\varepsilon)\le-\frac12\mu$, $\int\zeta U_w|f|^2$ has at most $-m_2+\frac12m_2$, and $V_p$ has at most $-\frac12\mu+\frac12m_2\le-\frac14\mu$. By (\ref{osc}) all other terms are at most $Ce^{-\mu t/2}W$. So with some $c>0$, for $t\ge t_0$ with $t_0$ large, $\frac12W\le F\le2W$ and
+\[
+(e^{-\mu t}F)'\le-c\,e^{-\mu t}\Bigl(D+V_p+\int\zeta U_w|f|^2\Bigr)+Ce^{-\mu t/2}\,e^{-\mu t}F .
+\]
+By Gronwall's lemma
+\begin{equation}\label{gr}
+W\le Ce^{\mu t}\quad(t\ge t_0),\qquad\int_{t_0}^\infty e^{-\mu t}\Bigl(D+\int\zeta U|f|^2\Bigr)dt<\infty .
+\end{equation}
+
+\noindent\emph{(iv) Proof of (\ref{int}).} Apply the bound in (ii) to $\chi(|h|/\varepsilon)f$:
+\[
+\int_{|h|\le\varepsilon}|f|^2\le Ce^{-\mu t}\Bigl(D+\norm f^2+\int\zeta U|f|^2\Bigr).
+\]
+By (\ref{gr}) this is integrable in $t$. Where $|h|\ge\varepsilon$, some $|h_i|\ge\varepsilon'=\varepsilon/|I|^{1/2}$. In the part where also $k_i\cdot y\ge-\frac14\mu t$ we have $U\ge ce^{3\mu t/2}$, so this part contributes at most $Ce^{-3\mu t/2}W\le Ce^{-\mu t/2}$. In the part where $k_i\cdot y<-\frac14\mu t$ (\ref{bal}) shows that $k_{i'}\cdot y\ge c't$ or $m_j\cdot y\ge c't$ for some $i'$ or $j$. So $L(y)\ge ce^{c't}$ there, and by (ii) the contribution is at most $Ce^{-\mu t-c't}W\le Ce^{-c't}$. This proves (\ref{int}).
+
+\noindent\emph{(v) Conclusion.} Let $\chi_1(t)$ be smooth, $0$ for $t\le t_0+1$ and $1$ for $t\ge t_0+2$. Then $\psi=\chi_1f\in L^2$ and $\Th\psi=-\chi_1''f-2\chi_1'f_t\in L^2$, so $\psi$ is in the domain of the adjoint $\Th^*$. For two such functions $\ip{\Th^*\psi_0}{\psi_1}-\ip{\psi_0}{\Th^*\psi_1}=\int(\bar f_0\,\partial_tf_1-\partial_t\bar f_0\,f_1)$, which does not depend on $t\ge t_0$. This form is not degenerate on the infinite-dimensional space $\Cc(\R^{r+n})^2$ of data at $t_0$, and it vanishes if $\psi_0$ is in the domain of the closure. So $D(\Th^*)/D(\bar\Th)$ has infinite dimension. The two indices are equal because $\Th$ is real, and both are infinite. \qed
+
+\subsection{Proof of Corollary \ref{c5} and remarks}
+(a) Multiply (\ref{t3op}) by $2$. The kinetic form is $b(w,w')=\frac14(\sum_iw_i)(\sum_iw_i')-\frac12\sum_iw_iw_i'$, of signature $(1,2)$. For $w^{(i)}=\sigma-x_i$ one finds $b(w^{(i)},w^{(i)})=1-1=0$ and $b(w^{(i)},w^{(j)})=1-\frac12=\frac12$ for $i\neq j$. For $l=\sum_{i\in A}w^{(i)}$ we have $b(w^{(i)},l)=\frac12(|A|-1)$ for all $i\in A$ and $b(l,l)=\frac12|A|(|A|-1)>0$. (b) Multiply (\ref{tw}) by $2$. Then $b(w,w')=w_Sw'_\xi+w_\xi w_S'-w_Pw_P'$. For $v=\xi+P-\frac32S$: $b(S,S)=0$, $b(S,v)=1$, $b(v,v)=-4$. For $l=5S+v$: $b(S,l)=1$, $b(v,l)=5-4=1$, $b(l,l)=6>0$. \qed
+
+\begin{remark}[where (\ref{t3op}) comes from]
+For waves of the scalar field the potential is $\frac12g\,g^{ii}(\partial_i\phi)^2$. If the background moves, a wave along the axis $i$ produces first order perturbations of the metric, through the momentum constraint. For each Fourier mode along the axis $i$ one can use the area gauge of Section \ref{sec:gau} for the two other axes: the perturbations of $x_j+x_k$ and of the momentum density of $\xi$ are zero. The linear constraints then determine only the perturbations of the two conjugate variables, and these do not enter the Hamiltonian of second order, because they are multiplied there by the perturbations that vanish. Modes with different wave vectors do not mix at second order, so each may have its own gauge. This gives (\ref{t3op}) for scalar waves and for perturbations of $P$. The cross polarisation has the kinetic term $e^{-2P}p_Q^2$ and is not covered. Waves with oblique wave vectors are not covered either. The remaining constraints, the three total momenta, commute with $\Th$ if cosine and sine modes are both kept. The data in the proof can be chosen invariant, and the space of these data is still infinite-dimensional; so the indices are infinite on the invariant subspace as well.
+\end{remark}
+
+\begin{remark}[a warning about second order]\label{warn}
+Consider one wave along one axis of the torus and treat the shear of the background to second order as well, like the wave. Then the potential is $e^{4a}k^2h^2$, and Theorem \ref{t4} with $w=2a$, which is timelike, gives infinite indices. This is wrong for the exact model: by Theorem \ref{t1} there is one extension. The pull of the wave on the shear, which this order neglects, decides. So a truncation can give the wrong number of extensions. For the three-sphere there is a partial test: all waves with $k=3$ that are diagonal in the homogeneous frame can be treated without expansion. This is the mixmaster universe, and there is exactly one extension \cite{C3}.
+\end{remark}
+
+\begin{remark}
+With waves that are conformally coupled the answers can be read off without work. The energy $\mathcal E$ of the waves commutes with the constraint and enters as radiation. On the sphere $p^2+\kappa e^{4a}-\mathcal Ee^{2a}$ is bounded below, which gives one extension. On the isotropic torus $p^2-\mathcal Ee^{2a}$ is in the limit circle case at $a=\infty$ for each $\mathcal E>0$.
+\end{remark}
+
+\section{Both polarisations without a cut-off}\label{sec:open}
+Theorem \ref{t1} holds for every cut-off, but its proof gives no limit. A limit would mean what it means in Theorem \ref{t2}: unitary operators $U_n$ onto one Hilbert space such that $U_n\Th_nU_n^{-1}$ converges in the strong resolvent sense, possibly with constants that depend on $n$. We do not know whether this is possible, and the following remarks are not theorems.
+
+\emph{The field theory.} For fixed $\px=\eta$ the variables $t=e^S/|\eta|$ and $z$ turn the model into the field theory with the action
+\[
+\tfrac12\int e^{S}\bigl(P_t^2-P_z^2+e^{2P}(Q_t^2-Q_z^2)\bigr)dt\,dz ,
+\]
+a sigma model on a circle with values in the hyperbolic plane. The area $e^S=|\eta|t$ is the inverse coupling. The coupling is strong near the singularity and weak in a large universe. The classical equations have global solutions \cite{Mo}.
+
+\emph{The cut-off.} To lowest order in perturbation theory the inverse coupling at the cut-off $\Lambda$ and at a fixed scale $\Lambda_0$ differ by the Ricci curvature of the target \cite{Fr}. The curvature is $-1$ here, and
+\[
+e^{S}\big|_\Lambda=e^S\big|_{\Lambda_0}-\frac1{2\pi}\log\frac\Lambda{\Lambda_0} .
+\]
+For a sphere as target the sign is the opposite one, and the theory is asymptotically free. Here the coupling grows at short distances. If the constants in $\Th_n$ are kept fixed, perturbation theory suggests free fields in the limit. If one wants an interacting limit, the inverse coupling at the cut-off would have to become negative, first near the singularity. Niedermaier studied the renormalisation of gravity with two symmetries when the area is a quantum field as well, and found that a function of the area has to be renormalised, with a fixed point \cite{Ni1,Ni2}. This is a statement in perturbation theory. For hyperbolic sigma models on a lattice see \cite{DNS,NSW}.
+
+\emph{In the representation of Theorem \ref{t2}} the same difficulty is visible without perturbation theory. Let $P_n=e^{-S/2}\chi_n$ be the truncated polarised field without its mean. In the vacuum of $\Fo$ one has $\langle\chi_n(z)^2\rangle=\frac1{2\pi}\sum_{k\le n}\frac1k$, and therefore
+\begin{equation}\label{exp}
+\bigl\langle e^{\pm2P_n(z)}\bigr\rangle=\exp\Bigl(\frac{e^{-S}}\pi\sum_{k=1}^n\frac1k\Bigr)\ \sim\ \bigl(e^{\gamma_E}n\bigr)^{e^{-S}/\pi}.
+\end{equation}
+These exponentials multiply $Q'^2$ and $p_Q^2$ in (\ref{h}). They diverge with a power of the cut-off that depends on the area. No constant that is independent of $S$ can compensate this for all $S$. So the way from Theorem \ref{t1} to a theorem for all modes of both polarisations leads through a renormalisation that depends on the area, and at present we have no such construction.
+
+\emph{Twist.} If the symmetry group has a twist constant, Corollary \ref{c5} (b) suggests that the scalar clock does not lead to one evolution, because the universe grows to infinite volume in a finite time of this clock. The proper question is then the evolution in area time. It exists classically \cite{BCIM}, and for vacuum solutions with twist that are not flat the area takes all positive values \cite{IW}. The term $e^{\xi+P-\frac32S}$ contains $\xi$, so $\px$ is no longer conserved, and Proposition \ref{pr} does not apply. We have not treated this question.
+
+\section*{Program and assistance}
+The proofs are by hand and do not use a computer. The program \texttt{programs/checks.py} at \url{https://github.com/arhancanli/quantavane-inhomogeneous-quantum-evolution} (Python with numpy) checks with exact fractions the change of variables of Section \ref{sec:t2} (one mode, without the phase $\gamma_n$), the identities (\ref{phid}) and the formula for $f_-'$ in (\ref{fp}), the identity (\ref{i1}) and the kinetic forms in Corollary \ref{c5}. It tests numerically the curvature (\ref{curv}), the bounds (\ref{Best}) and (\ref{low}), and the inequality of Step 2 in Section \ref{sec:s3} at random points; this is a test and not a proof. It contains controls, statements that are false and must be rejected. The operator parts of the proofs are not checked by a program.
+
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the program, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}\small
+\bibitem{Be} B.~K.~Berger, Quantum cosmology: exact solution for the Gowdy $T^3$ model, Phys.\ Rev.\ D 11 (1975) 2770.
+\bibitem{BCIM} B.~K.~Berger, P.~T.~Chru\'sciel, J.~Isenberg, V.~Moncrief, Global foliations of vacuum spacetimes with $T^2$ isometry, Ann.\ Phys.\ 260 (1997) 117--148, arXiv:gr-qc/9702007.
+\bibitem{BIW} B.~K.~Berger, J.~Isenberg, M.~Weaver, Oscillatory approach to the singularity in vacuum spacetimes with $T^2$ isometry, Phys.\ Rev.\ D 64 (2001) 084006, arXiv:gr-qc/0104048.
+\bibitem{C1} A.~Canli, When does a homogeneous quantum universe have exactly one evolution?, preprint, 2026, \url{https://github.com/arhancanli/quantavane-unique-quantum-cosmology}.
+\bibitem{C3} A.~Canli, The quantum mixmaster universe has exactly one evolution with a scalar field as clock, preprint, version 1.0, 2026, \url{https://github.com/arhancanli/quantavane-quantum-mixmaster}.
+\bibitem{C4} A.~Canli, Which quantum cosmological billiards have exactly one evolution?, preprint, version 1.0, 2026, \url{https://github.com/arhancanli/quantavane-quantum-billiards-evolution}.
+\bibitem{CCM} A.~Corichi, J.~Cortez, G.~A.~Mena Marug\'an, Quantum Gowdy $T^3$ model: a unitary description, Phys.\ Rev.\ D 73 (2006) 084020, arXiv:gr-qc/0603006.
+\bibitem{CCMV} A.~Corichi, J.~Cortez, G.~A.~Mena Marug\'an, J.~M.~Velhinho, Quantum Gowdy $T^3$ model: a uniqueness result, Class.\ Quantum Grav.\ 23 (2006) 6301, arXiv:gr-qc/0607136.
+\bibitem{DNS} A.~Duncan, M.~Niedermaier, E.~Seiler, Vacuum orbit and spontaneous symmetry breaking in hyperbolic sigma models, Nucl.\ Phys.\ B 720 (2005) 235, arXiv:hep-th/0405163.
+\bibitem{FMO} M.~Fern\'andez-M\'endez, G.~A.~Mena Marug\'an, J.~Olmedo, Hybrid quantization of an inflationary universe, Phys.\ Rev.\ D 86 (2012) 024003, arXiv:1205.1917.
+\bibitem{Fr} D.~H.~Friedan, Nonlinear models in $2+\varepsilon$ dimensions, Ann.\ Phys.\ 163 (1985) 318--419.
+\bibitem{GMM} L.~J.~Garay, M.~Mart\'{\i}n-Benito, G.~A.~Mena Marug\'an, Inhomogeneous loop quantum cosmology: hybrid quantization of the Gowdy model, Phys.\ Rev.\ D 82 (2010) 044048, arXiv:1005.5654.
+\bibitem{GLW} K.~Giesel, A.~Leitherer, D.~Winnekens, A reduced phase space quantisation of a model in algebraic quantum gravity with polarised $\mathbb T^3$ Gowdy symmetry, Class.\ Quantum Grav.\ 43 (2026) 075003, arXiv:2305.16237.
+\bibitem{Go} R.~H.~Gowdy, Vacuum spacetimes with two-parameter spacelike isometry groups and compact invariant hypersurfaces: topologies and boundary conditions, Ann.\ Phys.\ 83 (1974) 203--241.
+\bibitem{HH} J.~J.~Halliwell, S.~W.~Hawking, The origin of structure in the universe, Phys.\ Rev.\ D 31 (1985) 1777.
+\bibitem{Ho} L.~H\"ormander, The Analysis of Linear Partial Differential Operators III, Springer 1985.
+\bibitem{Hw} J.~S.~Howland, Stationary scattering theory for time-dependent Hamiltonians, Math.\ Ann.\ 207 (1974) 315--335.
+\bibitem{IW} J.~Isenberg, M.~Weaver, On the area of the symmetry orbits in $T^2$ symmetric spacetimes, Class.\ Quantum Grav.\ 20 (2003) 3783--3796, arXiv:gr-qc/0304019.
+\bibitem{Ki} J.~Kisy\'nski, Sur les op\'erateurs de Green des probl\`emes de Cauchy abstraits, Studia Math.\ 23 (1964) 285--328.
+\bibitem{KR} K.~V.~Kucha\v{r}, J.~D.~Romano, Gravitational constraints which generate a Lie algebra, Phys.\ Rev.\ D 51 (1995) 5579, arXiv:gr-qc/9501005.
+\bibitem{MGM} M.~Mart\'{\i}n-Benito, L.~J.~Garay, G.~A.~Mena Marug\'an, Hybrid quantum Gowdy cosmology: combining loop and Fock quantizations, Phys.\ Rev.\ D 78 (2008) 083516, arXiv:0804.1098.
+\bibitem{MMM} M.~Mart\'{\i}n-Benito, D.~Mart\'{\i}n-de Blas, G.~A.~Mena Marug\'an, Matter in inhomogeneous loop quantum cosmology: the Gowdy $T^3$ model, Phys.\ Rev.\ D 83 (2011) 084050, arXiv:1012.2324.
+\bibitem{Mi} C.~W.~Misner, A minisuperspace example: the Gowdy $T^3$ cosmology, Phys.\ Rev.\ D 8 (1973) 3271--3285.
+\bibitem{Mo} V.~Moncrief, Global properties of Gowdy spacetimes with $T^3\times\R$ topology, Ann.\ Phys.\ 132 (1981) 87--107.
+\bibitem{Ni1} M.~Niedermaier, On the renormalization of truncated quantum Einstein gravity, J.\ High Energy Phys.\ 12 (2002) 066, arXiv:hep-th/0207143.
+\bibitem{Ni2} M.~Niedermaier, Dimensionally reduced gravity theories are asymptotically safe, Nucl.\ Phys.\ B 673 (2003) 131, arXiv:hep-th/0304117.
+\bibitem{NSJ} M.~Niedermaier, M.~Sedighi Jafari, Asymptotic velocity domination in quantized polarized Gowdy cosmologies, Ann.\ Phys.\ 490 (2026) 170492, arXiv:2509.13162.
+\bibitem{NSW} M.~Niedermaier, E.~Seiler, P.~Weisz, Perturbative and nonperturbative correspondences between compact and non-compact sigma-models, Nucl.\ Phys.\ B 788 (2008) 89, arXiv:hep-th/0703212.
+\bibitem{PA} T.~Paw{\l}owski, A.~Ashtekar, Positive cosmological constant in loop quantum cosmology, Phys.\ Rev.\ D 85 (2012) 064001, arXiv:1112.0360.
+\bibitem{Pi} M.~Pierri, Probing quantum general relativity through exactly soluble midi-superspaces II: polarized Gowdy models, Int.\ J.\ Mod.\ Phys.\ D 11 (2002) 135, arXiv:gr-qc/0101013.
+\bibitem{RS1} M.~Reed, B.~Simon, Methods of Modern Mathematical Physics I: Functional Analysis, Academic Press 1972.
+\bibitem{RW} A.~D.~Rendall, M.~Weaver, Manufacture of Gowdy spacetimes with spikes, Class.\ Quantum Grav.\ 18 (2001) 2959, arXiv:gr-qc/0103102.
+\bibitem{Ri} H.~Ringstr\"om, Cosmic censorship for Gowdy spacetimes, Living Rev.\ Relativ.\ 13 (2010) 2.
+\bibitem{To} C.~G.~Torre, Quantum dynamics of the polarized Gowdy $T^3$ model, Phys.\ Rev.\ D 66 (2002) 084017, arXiv:gr-qc/0206083.
+\end{thebibliography}
+\end{document}
